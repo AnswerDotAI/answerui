@@ -26,9 +26,9 @@ import {mountPopover} from '@answerdotai/answerui/floating.js';
 
 `@answerdotai/answerui/styles.css` works without JavaScript, including native dialogs, disclosures, and CSS tooltips. Import individual browser modules only for components that require JavaScript: `@answerdotai/answerui/floating.js` for popovers, `@answerdotai/answerui/fit.js` for responsive navbars, `@answerdotai/answerui/interactions.js` for tabs, toolbars, and hover cards, and `@answerdotai/answerui/copy.js` for clipboard actions. Load `@answerdotai/answerui/fonts.css` to use the bundled IBM Plex font faces.
 
-For server-rendered or static HTML, `import '@answerdotai/answerui/browser.js'` mounts those behaviors automatically on marked elements and observes later DOM insertions. In Svelte or another component framework, import the individual modules inside your component lifecycle instead of loading `@answerdotai/answerui/browser.js`.
+For server-rendered or static HTML (with HTMX 4 for swap-driven behaviors such as dialog auto-open), `import '@answerdotai/answerui/browser.js'` mounts those behaviors automatically on marked elements and observes later DOM insertions. In Svelte or another component framework, import the individual modules inside your component lifecycle instead of loading `@answerdotai/answerui/browser.js`.
 
-For FastHTML:
+For FastHTML (requires `python-fasthtml>=0.15` / HTMX 4):
 
 ``` sh
 pip install answerui-py
@@ -69,8 +69,8 @@ demo(page)
   <div stack>
     <h2>Profile</h2>
     <div field>
-<label for="_d_HaIOHCRvCTv3Ba6WYo-A">Name</label>      <div field-control>
-        <input input name="name" id="_d_HaIOHCRvCTv3Ba6WYo-A">
+<label for="_6_wOUck0TCmC42cGHKE3Hw">Name</label>      <div field-control>
+        <input input name="name" id="_6_wOUck0TCmC42cGHKE3Hw">
       </div>
     </div>
     <div cluster>

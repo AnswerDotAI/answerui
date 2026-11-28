@@ -14,6 +14,6 @@ In a fastws workspace, include `AnswerDotAI/answerui[dev]` in the repo list. `ws
 
 ## Release
 
-The Python version in `answerui/__init__.py` and the npm version in `package.json` are kept together by Fastship. `ship-release` tags the current version. The tag workflow exports the assets and publishes `@answerdotai/answerui` to npm and `answerui-py` to PyPI. Fastship advances both version files for the next release.
+The Python version in `answerui/__init__.py` and the npm version in `package.json` are kept together by Fastship. `ship-release` tags the current version. The tag workflow exports the assets, publishes `@answerdotai/answerui` to npm and `answerui-py` to PyPI, and creates the GitHub release. Fastship advances both version files for the next release.
 
 Before the first npm release, publish the reviewed package once with normal authenticated `npm publish`, then configure npm's trusted publisher for owner `AnswerDotAI`, repository `answerui` and workflow `ci.yml`, with **Allow npm publish** selected. Configure PyPI trusted publishing for `answerui-py` with the same repository and workflow. The workflow uses no registry tokens or GitHub environment. Advance both version files with `ship-bump` before the first tag-driven release when that bootstrap npm version already exists.

@@ -115,7 +115,7 @@ def build_assets_(cell):
 
     cfg = get_config()
     parts = defaultdict(list)
-    for nb in sorted(cfg.nbs_path.glob('[0-9]*.ipynb')):
+    for nb in sorted(cfg.nbs_path.rglob('[0-9]*.ipynb'), key=lambda p: p.name):
         proc = NBProcessor(nb, _Assets)
         proc.process()
         for name, sections in proc.procs[0].parts.items(): parts[name].extend(sections)

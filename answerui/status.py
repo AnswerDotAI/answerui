@@ -11,7 +11,7 @@ __all__ = ['toasts_key', 'Alert', 'Toaster', 'Toast', 'add_toast', 'pop_toasts',
            'Progress', 'Spinner', 'Skeleton']
 
 # %% ../nbs/python_components/23_status.ipynb #1094213c
-from fasthtml.common import Div, Span, H3, P, Label, Template, unqid, Progress as _Progress
+from fasthtml.common import Div, Span, A, H3, P, Label, Template, unqid, Progress as _Progress
 from fastcore.xml import FT
 from fasthtml.core import FtResponse
 from fastlucide.icons import X
@@ -42,7 +42,7 @@ def _alert_example():
     return Stack(
         Alert('Your changes have been saved.', ui_tone='success', dismissible=True),
         Alert(H3('Storage is nearly full'), P('Remove unused files or choose a larger plan.'), ui_tone='warning'),
-        Alert('The upload failed. Your original file has not changed.', ui_tone='danger', dismissible=True))
+        Alert('The upload failed. Your original file has not changed.', A('Review amount', href='#amount'), ui_tone='danger', dismissible=True))
 
 # %% ../nbs/python_components/23_status.ipynb #afc1d55a
 @hypelt(sel='[toaster]')

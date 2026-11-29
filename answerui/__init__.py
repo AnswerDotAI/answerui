@@ -11,7 +11,7 @@ Modules:
 - `answerui.navigation`: Top-of-page navbar (`NavBar`) with a brand link, navigation links, actions, and an optional disclosure button for narrow screens
 - `answerui.overlays`: Popovers, menus, dialogs, drawers, and tooltips
 - `answerui.registry`: Defining hyperelements and collecting their styles and behaviors
-- `answerui.skill`: Build and customise FastHTML interfaces with AnswerUI's shared CSS, native HTML, utilities and browser behavior.
+- `answerui.skill`: Build and customise FastHTML and npm/Svelte interfaces with AnswerUI's shared CSS, native HTML, utilities and browser behavior.
 - `answerui.status`: Feedback and loading states: alerts, toasts, progress bars, spinners and skeletons
 - `answerui.surfaces`: Cards for grouping content, badges for short labels, and avatars for people and teams"""
 

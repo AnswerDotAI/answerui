@@ -54,24 +54,24 @@ registry, headers, preview|`reg`, `@hypelt`, `reg.serve(app)`/`reg.hdrs()`, dele
 
 ## Browser foundation
 
-- [Palette](browser_foundation/palette.html.md): Generate gamut-checked OKLCH `light-dark()` neutral and vivid colour ladders, semantic tokens, and `nbs/palette.css` from `--hue` and `--neutral-hue`.
-- [Typography and density](browser_foundation/typography.html.md): Independent text, spacing, and radius scales, base element styles, surface relief tokens, prose typography, and optional IBM Plex fonts.
-- [Layout](browser_foundation/layout.html.md): Parent-controlled layout attributes (`[stack]`, `[cluster]`, `[grid]`, `[toolbar]`, `[flow]`, `[grow]`), spacing and flex utilities, and `[responsive-layout]` container queries.
-- [Controls and feedback](browser_foundation/controls.html.md): Attribute-based CSS skins for buttons, form inputs, field groups, cards, badges, avatars, status indicators, and data tables.
-- [Navigation and overlays](browser_foundation/interactions.html.md): Styles and interactive controllers for responsive navbars, toolbars, breadcrumbs, modal dialogs and drawers, popovers, dropdowns, tooltips, tabs, disclosures, and toasts.
+- [Palette](browser_foundation/palette.md): Generate gamut-checked OKLCH `light-dark()` neutral and vivid colour ladders, semantic tokens, and `nbs/palette.css` from `--hue` and `--neutral-hue`.
+- [Typography and density](browser_foundation/typography.md): Independent text, spacing, and radius scales, base element styles, surface relief tokens, prose typography, and optional IBM Plex fonts.
+- [Layout](browser_foundation/layout.md): Parent-controlled layout attributes (`[stack]`, `[cluster]`, `[grid]`, `[toolbar]`, `[flow]`, `[grow]`), spacing and flex utilities, and `[responsive-layout]` container queries.
+- [Controls and feedback](browser_foundation/controls.md): Attribute-based CSS skins for buttons, form inputs, field groups, cards, badges, avatars, status indicators, and data tables.
+- [Navigation and overlays](browser_foundation/interactions.md): Styles and interactive controllers for responsive navbars, toolbars, breadcrumbs, modal dialogs and drawers, popovers, dropdowns, tooltips, tabs, disclosures, and toasts.
 
 ## Python components
 
-- [answerui.registry](python_components/registry.html.md): Defining hyperelements and collecting their styles and behaviors
-- [answerui.behaviors](python_components/behaviors.html.md): Delegated event-handler runtime (`Registry.build_js`) and `browser.js` DOM hookup for AnswerUI's built-in interactions across htmx swaps.
-- [answerui.demo](python_components/demo.html.md): Render FastHTML markup in isolated previews with current styles, behaviors, canned htmx routes, and reusable component examples
-- [answerui.hdrs](python_components/hdrs.html.md): Inline or content-hashed page headers and footers for the registry's stylesheet, scripts, and icon spritesheet.
-- [answerui.layout](python_components/layout.html.md): FastHTML constructors for stack, cluster, grid, and document flow layouts
-- [answerui.controls](python_components/controls.html.md): FastHTML constructors for native buttons, inputs, groups, toolbars, copy actions, toggles, sliders, fields, and fieldsets styled from browser and ARIA states
-- [answerui.surfaces](python_components/surfaces.html.md): Cards for grouping content, badges for short labels, and avatars for people and teams
-- [answerui.status](python_components/status.html.md): Feedback and loading states: alerts, toasts, progress bars, spinners and skeletons
-- [answerui.overlays](python_components/overlays.html.md): Popovers, menus, dialogs, drawers, and tooltips
-- [answerui.navigation](python_components/navigation.html.md): Top-of-page navbar (`NavBar`) with a brand link, navigation links, actions, and an optional disclosure button for narrow screens
-- [answerui.data](python_components/data.html.md): Styled data tables (`table[table]`) and horizontally scrolling `DataTable` frames
+- [answerui.registry](python_components/registry.md): Defining hyperelements and collecting their styles and behaviors
+- [answerui.behaviors](python_components/behaviors.md): Delegated event-handler runtime (`Registry.build_js`) and `browser.js` DOM hookup for AnswerUI's built-in interactions across htmx swaps.
+- [answerui.demo](python_components/demo.md): Render FastHTML markup in isolated previews with current styles, behaviors, canned htmx routes, and reusable component examples
+- [answerui.hdrs](python_components/hdrs.md): Inline or content-hashed page headers and footers for the registry's stylesheet, scripts, and icon spritesheet.
+- [answerui.layout](python_components/layout.md): FastHTML constructors for stack, cluster, grid, and document flow layouts
+- [answerui.controls](python_components/controls.md): FastHTML constructors for native buttons, inputs, groups, toolbars, copy actions, toggles, sliders, fields, and fieldsets styled from browser and ARIA states
+- [answerui.surfaces](python_components/surfaces.md): Cards for grouping content, badges for short labels, and avatars for people and teams
+- [answerui.status](python_components/status.md): Feedback and loading states: alerts, toasts, progress bars, spinners and skeletons
+- [answerui.overlays](python_components/overlays.md): Popovers, menus, dialogs, drawers, and tooltips
+- [answerui.navigation](python_components/navigation.md): Top-of-page navbar (`NavBar`) with a brand link, navigation links, actions, and an optional disclosure button for narrow screens
+- [answerui.data](python_components/data.md): Styled data tables (`table[table]`) and horizontally scrolling `DataTable` frames
 
-<!-- Generated by pyskills-llms; edit answerui/skill.py, not this file -->
+<!-- Generated by octavo-llms; edit answerui/skill.py, not this file -->

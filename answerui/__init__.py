@@ -15,7 +15,7 @@ Modules:
 - `answerui.status`: Feedback and loading states: alerts, toasts, progress bars, spinners and skeletons
 - `answerui.surfaces`: Cards for grouping content, badges for short labels, and avatars for people and teams"""
 
-__version__ = "0.0.9"
+__version__ = "0.0.10"
 
 
 

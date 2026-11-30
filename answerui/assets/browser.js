@@ -94,11 +94,9 @@ document.addEventListener('click', async event => {
 document.addEventListener('animationend', event => {
   if (event.animationName === 'ui-toast-lifetime' && event.target.matches('[toast]')) event.target.remove();
 });
-for (const type of ['htmx:after:swap', 'htmx-after-swap']) document.addEventListener(type, event => {
-  const raw = event.detail?.ctx?.target;
-  const target = typeof raw === 'string' ? document.querySelector(raw) : raw;
-  const dialog = target?.closest?.('dialog[dialog]');
-  if (dialog?.isConnected && target !== dialog && !dialog.open) dialog.showModal();
+for (const type of ['htmx:after:settle', 'htmx-after-settle']) document.addEventListener(type, event => {
+  const target = event.target, dialog = target?.closest?.('dialog[dialog]');
+  if (dialog?.isConnected && target !== dialog && !dialog.open && event.detail?.newContent?.some(n => n.childNodes?.length || n.textContent?.trim())) dialog.showModal();
 });
 
 const mounted = new WeakMap();

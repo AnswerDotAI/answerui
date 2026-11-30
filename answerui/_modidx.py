@@ -171,7 +171,7 @@ d = { 'syms': { 'answerui.behaviors': { 'answerui.behaviors._event': ('python_co
                                  'answerui.status._toast_example': ('python_components/status.html#_toast_example', 'answerui/status.py'),
                                  'answerui.status.add_toast': ('python_components/status.html#add_toast', 'answerui/status.py'),
                                  'answerui.status.pop_toasts': ('python_components/status.html#pop_toasts', 'answerui/status.py'),
-                                 'answerui.status.toasts_oob': ('python_components/status.html#toasts_oob', 'answerui/status.py'),
+                                 'answerui.status.toasts_partial': ('python_components/status.html#toasts_partial', 'answerui/status.py'),
                                  'answerui.status.toast_after': ('python_components/status.html#toast_after', 'answerui/status.py'),
                                  'answerui.status.setup_toasts': ('python_components/status.html#setup_toasts', 'answerui/status.py'),
                                  'answerui.status.Progress': ('python_components/status.html#progress', 'answerui/status.py'),

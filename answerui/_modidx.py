@@ -206,24 +206,24 @@ d = { 'syms': { 'answerui.behaviors': { 'answerui.behaviors._event': ('python_co
                 'doc_baseurl': '/answerui'}}
 
 docs = { 'Browser foundation': [ ( 'Palette',
-                            'browser_foundation/palette.html.md',
+                            'browser_foundation/palette.md',
                             'Generate gamut-checked OKLCH `light-dark()` neutral and vivid colour ladders, semantic '
                             'tokens, and `nbs/palette.css` from `--hue` and `--neutral-hue`.'),
                           ( 'Typography and density',
-                            'browser_foundation/typography.html.md',
+                            'browser_foundation/typography.md',
                             'Independent text, spacing, and radius scales, base element styles, surface relief tokens, '
                             'prose typography, and optional IBM Plex fonts.'),
                           ( 'Layout',
-                            'browser_foundation/layout.html.md',
+                            'browser_foundation/layout.md',
                             'Parent-controlled layout attributes (`[stack]`, `[cluster]`, `[grid]`, `[toolbar]`, '
                             '`[flow]`, `[grow]`), spacing and flex utilities, and `[responsive-layout]` container '
                             'queries.'),
                           ( 'Controls and feedback',
-                            'browser_foundation/controls.html.md',
+                            'browser_foundation/controls.md',
                             'Attribute-based CSS skins for buttons, form inputs, field groups, cards, badges, avatars, '
                             'status indicators, and data tables.'),
                           ( 'Navigation and overlays',
-                            'browser_foundation/interactions.html.md',
+                            'browser_foundation/interactions.md',
                             'Styles and interactive controllers for responsive navbars, toolbars, breadcrumbs, modal '
                             'dialogs and drawers, popovers, dropdowns, tooltips, tabs, disclosures, and toasts.')],
   'Python components': [ 'answerui.registry',

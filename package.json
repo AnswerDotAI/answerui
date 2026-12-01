@@ -19,6 +19,6 @@
     "./browser.js": "./answerui/assets/browser.js"
   },
   "sideEffects": ["**/*.css", "./answerui/assets/browser.js"],
-  "scripts": {"build": "nbdev-export"},
+  "scripts": {"build": "ship-export"},
   "publishConfig": {"access": "public"}
 }

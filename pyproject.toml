@@ -18,18 +18,17 @@ classifiers = [
 dependencies = ["fastcore>=2.2.47", "python-fasthtml>=0.15.1", "fastlucide"]
 
 [project.optional-dependencies]
-dev = ["nbdev>=3.3.28", "numpy", "scipy", "matplotlib", "pandas"]
+dev = ["fastship", "numpy", "scipy", "matplotlib", "pandas"]
 
 [project.urls]
 Repository = "https://github.com/AnswerDotAI/answerui"
 Documentation = "https://AnswerDotAI.github.io/answerui/"
 
-[project.entry-points.nbdev]
-answerui = "answerui._modidx:d"
-
 [project.entry-points.pyskills]
 answerui = "answerui.skill"
 
+[project.entry-points.fastship]
+answerui = "answerui._modidx:d"
 [tool.setuptools.dynamic]
 version = {attr = "answerui.__version__"}
 
@@ -39,12 +38,17 @@ include = ["answerui", "answerui.*"]
 [tool.setuptools.package-data]
 answerui = ["assets/*.css", "assets/*.js", "assets/fonts/*"]
 
-[tool.nbdev]
-to_meta = ["export"]
-exec_all = true
-export_procs = ["answerui._build:build_assets_"]
-lib_path = "answerui"
-
 [tool.fastship]
 release = "tag"
 version-files = ["package.json"]
+to-meta = ["export"]
+exec-all = true
+export-procs = ["answerui._build:build_assets_"]
+lib-path = "answerui"
+math = "dollars"
+title = "answerui-py"
+site-url = "https://AnswerDotAI.github.io/answerui"
+description = "Styles and browser behavior for semantic HTML, with FastHTML components"
+open-graph = true
+twitter-card = true
+toc = true

@@ -2,6 +2,8 @@ node_modules/
 meta/
 _docs/
 _proc/
+.build/
+.swiftpm/
 
 *.bak
 .last_checked

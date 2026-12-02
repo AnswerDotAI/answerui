@@ -8,7 +8,7 @@
     "url": "git+https://github.com/AnswerDotAI/answerui.git"
   },
   "type": "module",
-  "files": ["answerui/assets"],
+  "files": ["answerui/assets", "svelte"],
   "exports": {
     "./styles.css": "./answerui/assets/styles.css",
     "./fonts.css": "./answerui/assets/fonts.css",
@@ -16,9 +16,19 @@
     "./floating.js": "./answerui/assets/floating.js",
     "./interactions.js": "./answerui/assets/interactions.js",
     "./copy.js": "./answerui/assets/copy.js",
-    "./browser.js": "./answerui/assets/browser.js"
+    "./browser.js": "./answerui/assets/browser.js",
+    "./svelte": {"svelte": "./svelte/index.js", "default": "./svelte/index.js"},
+    "./svelte/*": "./svelte/*"
   },
   "sideEffects": ["**/*.css", "./answerui/assets/browser.js"],
-  "scripts": {"build": "nbdev-export"},
+  "peerDependencies": {
+    "svelte": ">=5",
+    "@lucide/svelte": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {"optional": true},
+    "@lucide/svelte": {"optional": true}
+  },
+  "scripts": {"build": "ship-export"},
   "publishConfig": {"access": "public"}
 }

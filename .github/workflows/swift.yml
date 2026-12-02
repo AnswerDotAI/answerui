@@ -1,0 +1,17 @@
+name: Swift
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Package.swift', 'swift/**']
+  pull_request:
+    paths: ['Package.swift', 'swift/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test

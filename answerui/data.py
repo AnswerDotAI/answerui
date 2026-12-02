@@ -24,11 +24,28 @@ def DataTable(*c, **attrs):
 # %% #cf26ac6f
 @example(DataTable)
 def _datatable_example():
-    rows = [('North', '1,204', '38,410', '31.90'), ('South', '862', '27,955', '32.43'), ('West', '1,531', '50,112', '32.73')]
+    rows = [
+        ('North', '1,204', '38,410', '31.90'),
+        ('South', '862', '27,955', '32.43'),
+        ('West', '1,531', '50,112', '32.73')]
     def row(nm, *figs): return Tr(Td(nm), *[Td(f, num=True) for f in figs])
-    head = Thead(Tr(Th('Region'), Th('Orders', num=True), Th('Revenue', num=True), Th('Average', num=True)))
-    foot = Tfoot(Tr(Th('Total'), Td('3,597', num=True), Td('116,477', num=True), Td('32.38', num=True)))
-    return DataTable(Caption('Revenue and average order in US$, Q3'), head, Tbody(*[row(*r) for r in rows]), foot,
+    head = Thead(
+        Tr(
+            Th('Region'),
+            Th('Orders', num=True),
+            Th('Revenue', num=True),
+            Th('Average', num=True)))
+    foot = Tfoot(
+        Tr(
+            Th('Total'),
+            Td('3,597', num=True),
+            Td('116,477', num=True),
+            Td('32.38', num=True)))
+    return DataTable(
+        Caption('Revenue and average order in US$, Q3'),
+        head,
+        Tbody(*[row(*r) for r in rows]),
+        foot,
         role='region', tabindex=0, aria_label='Orders by region')
 
 # %% #2ba6691c
@@ -46,5 +63,7 @@ def SummaryList(*rows, **attrs):
 def _summary_list_example():
     from answerui.controls import Btn
     from answerui.surfaces import Badge
-    return SummaryList(('Payment method', '•••• 4242', Btn('Replace', variant='secondary', size='sm')),
-        ('Status', Badge('Active', ui_tone='success')), ('Plan', 'Pay as you go'))
+    return SummaryList(
+        ('Payment method', '•••• 4242', Btn('Replace', variant='secondary', size='sm')),
+        ('Status', Badge('Active', ui_tone='success')),
+        ('Plan', 'Pay as you go'))

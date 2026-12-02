@@ -27,8 +27,11 @@ def Popover(*c, popover='auto', side='bottom', align='start', side_offset=6, **a
 @example(Popover)
 def _popover_example():
     id = unqid()
-    return Cluster(Btn('What is a workspace?', variant='secondary', popovertarget=id),
-        Popover(P("A workspace holds a team's projects, members, and billing."), id=id, style='max-inline-size: 18rem'))
+    return Cluster(
+        Btn('What is a workspace?', variant='secondary', popovertarget=id),
+        Popover(
+            P("A workspace holds a team's projects, members, and billing."),
+            id=id, style='max-inline-size: 18rem'))
 
 # %% #698fc804
 @hypelt(sel='[dropdown][popover]')
@@ -50,12 +53,25 @@ def Dropdown(
 # %% #516efdb7
 @example(Dropdown)
 def _dropdown_example():
-    trigger, panel = Dropdown(Btn('Options', aria_label='Project actions'),
-        Btn('Rename'), Btn('Duplicate', disabled=True),
-        Hr(), Btn('Delete', ui_tone='danger'))
+    trigger, panel = Dropdown(
+        Btn('Options', aria_label='Project actions'),
+        Btn('Rename'),
+        Btn('Duplicate', disabled=True),
+        Hr(),
+        Btn('Delete', ui_tone='danger'))
     assert trigger.get('aria-label') == 'Project actions'
-    return Cluster(Dropdown('Account', P('Ada Lovelace'), Small('ada@example.com'), Hr(), A('Profile', href='#'), A('Billing', href='#'),
-        Hr(), Btn('Sign out')), trigger, panel)
+    return Cluster(
+        Dropdown(
+            'Account',
+            P('Ada Lovelace'),
+            Small('ada@example.com'),
+            Hr(),
+            A('Profile', href='#'),
+            A('Billing', href='#'),
+            Hr(),
+            Btn('Sign out')),
+        trigger,
+        panel)
 
 # %% #8b29bffc
 @hypelt(sel='dialog[dialog]')
@@ -67,10 +83,18 @@ def Dialog(*c, side='center', **attrs):
 @example(Dialog)
 def _dialog_example():
     id, title = unqid(), unqid()
-    return Cluster(Btn('Delete project', ui_tone='danger', command='show-modal', commandfor=id),
-        Dialog(Stack(H2('Delete this project?', id=title), P('Everything in it is removed. This cannot be undone.'),
-            Cluster(Btn('Cancel', variant='secondary', command='close', commandfor=id, autofocus=True),
-                Btn('Delete', ui_tone='danger', command='close', commandfor=id), cls='gap-2')),
+    return Cluster(
+        Btn('Delete project', ui_tone='danger', command='show-modal', commandfor=id),
+        Dialog(
+            Stack(
+                H2('Delete this project?', id=title),
+                P('Everything in it is removed. This cannot be undone.'),
+                Cluster(
+                    Btn(
+                        'Cancel',
+                        variant='secondary', command='close', commandfor=id, autofocus=True),
+                    Btn('Delete', ui_tone='danger', command='close', commandfor=id),
+                    cls='gap-2')),
             id=id, aria_labelledby=title))
 
 # %% #7e401e03
@@ -92,6 +116,7 @@ def Tooltip(
 # %% #c9c2bdd5
 @example(Tooltip)
 def _tooltip_example():
-    return Cluster(Tooltip(Btn('Archive', variant='secondary'), 'Move to the archive'),
+    return Cluster(
+        Tooltip(Btn('Archive', variant='secondary'), 'Move to the archive'),
         Tooltip(Btn('Share', variant='secondary'), 'Copy a link'),
         Tooltip(Btn('Delete', ui_tone='danger'), 'This cannot be undone'))

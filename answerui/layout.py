@@ -39,7 +39,10 @@ def Stack(
 # %% #5e0daa0e
 @example(Stack)
 def _stack_example():
-    return Stack(H2('Account'), P('Manage your profile and preferences.'), Small('Changes apply to this workspace.'))
+    return Stack(
+        H2('Account'),
+        P('Manage your profile and preferences.'),
+        Small('Changes apply to this workspace.'))
 
 # %% #7851b131
 @hypelt(sel='[cluster]')
@@ -54,7 +57,12 @@ def Cluster(
 # %% #21a62461
 @example(Cluster)
 def _cluster_example():
-    return Cluster(Code('FastHTML'), Code('htmx'), Code('semantic HTML'), Code('CSS'), gap='var(--space-2)')
+    return Cluster(
+        Code('FastHTML'),
+        Code('htmx'),
+        Code('semantic HTML'),
+        Code('CSS'),
+        gap='var(--space-2)')
 
 # %% #f5f6e17d
 @hypelt(sel='[grid]')
@@ -88,6 +96,9 @@ def Flow(
 # %% #7e917c8f
 @example(Flow)
 def _flow_example():
-    return Flow(H2('Sharing a workspace'), P('Invite your colleagues to work on the same projects.'),
-        P('Everyone sees the latest changes.'), H3('Permissions'),
+    return Flow(
+        H2('Sharing a workspace'),
+        P('Invite your colleagues to work on the same projects.'),
+        P('Everyone sees the latest changes.'),
+        H3('Permissions'),
         P('Choose who can edit and who can view.'))

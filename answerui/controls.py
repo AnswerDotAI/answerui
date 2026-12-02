@@ -37,10 +37,20 @@ def Btn(
 # %% #85a54b51
 @example(Btn)
 def _button_example():
-    return Cluster(Btn('Save'), Btn('Cancel', variant='secondary'), Btn('Dismiss', variant='quiet'), Btn('Sign up', href='#'),
-        Btn('Small', size='sm'), Btn('Large', size='lg'), Btn('Delete', ui_tone='danger'), Btn('Publish', ui_tone='success'),
-        Btn('Locked', disabled=True), Btn('Save', aria_busy='true'), Btn('Pinned', aria_pressed='true'),
-        Btn('Pinned', variant='secondary', aria_pressed='true'), Btn('Pinned', variant='quiet', aria_pressed='true'),
+    return Cluster(
+        Btn('Save'),
+        Btn('Cancel', variant='secondary'),
+        Btn('Dismiss', variant='quiet'),
+        Btn('Sign up', href='#'),
+        Btn('Small', size='sm'),
+        Btn('Large', size='lg'),
+        Btn('Delete', ui_tone='danger'),
+        Btn('Publish', ui_tone='success'),
+        Btn('Locked', disabled=True),
+        Btn('Save', aria_busy='true'),
+        Btn('Pinned', aria_pressed='true'),
+        Btn('Pinned', variant='secondary', aria_pressed='true'),
+        Btn('Pinned', variant='quiet', aria_pressed='true'),
         cls='gap-2')
 
 
@@ -81,13 +91,21 @@ def Select(
 
 # %% #1a1e20e9
 @example(Input)
-def _input_example(): return Stack(Input(placeholder='Search', type='search', aria_label='Search'), Input(value='Locked', disabled=True, aria_label='Locked'), style='inline-size:16rem')
+def _input_example():
+    return Stack(
+        Input(placeholder='Search', type='search', aria_label='Search'),
+        Input(value='Locked', disabled=True, aria_label='Locked'),
+        style='inline-size:16rem')
 
 @example(Textarea)
-def _textarea_example(): return Textarea('A note that grows with its content.', aria_label='Note', style='inline-size:16rem')
+def _textarea_example():
+    return Textarea(
+        'A note that grows with its content.',
+        aria_label='Note', style='inline-size:16rem')
 
 @example(Select)
-def _select_example(): return Select(Option('Free'), Option('Team'), aria_label='Plan', style='inline-size:16rem')
+def _select_example():
+    return Select(Option('Free'), Option('Team'), aria_label='Plan', style='inline-size:16rem')
 
 # %% #018a9574
 @hypelt(sel='[group]')
@@ -108,17 +126,38 @@ def Toolbar(*controls, **attrs):
 # %% #deeba9c4
 @example(Group)
 def _group_example():
-    return Stack(Form(Group(Input(name='name', placeholder='Instance name', required=True, aria_label='Instance name'), Btn('Create', type='submit', disabled=True, enable='valid'))),
-        Form(Group(Input(name='name', value='personal', aria_label='Name'), Btn('Save', type='submit', disabled=True, enable='changed valid'), inset=True)),
-        Form(Group(Affix('US$'), Input(name='amount', value='20', inputmode='decimal', chars=6, aria_label='Amount'), Btn('Top up', type='submit'))),
+    return Stack(
+        Form(
+            Group(
+                Input(
+                    name='name', placeholder='Instance name',
+                    required=True, aria_label='Instance name'),
+                Btn('Create', type='submit', disabled=True, enable='valid'))),
+        Form(
+            Group(
+                Input(name='name', value='personal', aria_label='Name'),
+                Btn('Save', type='submit', disabled=True, enable='changed valid'),
+                inset=True)),
+        Form(
+            Group(
+                Affix('US$'),
+                Input(name='amount', value='20', inputmode='decimal', chars=6, aria_label='Amount'),
+                Btn('Top up', type='submit'))),
         style='inline-size: 24rem')
 
 # %% #926e45af
 @example(Toolbar)
 def _toolbar_example():
-    return Cluster(Toolbar(Btn('Previous', variant='secondary'), Btn('Next', variant='secondary'), aria_label='Pages'),
-        Toolbar(Btn('Bold', variant='secondary', aria_pressed='true'), Btn('Italic', variant='secondary', aria_pressed='false'),
-            Btn('Underline', variant='secondary', aria_pressed='false', disabled=True), aria_label='Text style'))
+    return Cluster(
+        Toolbar(
+            Btn('Previous', variant='secondary'),
+            Btn('Next', variant='secondary'),
+            aria_label='Pages'),
+        Toolbar(
+            Btn('Bold', variant='secondary', aria_pressed='true'),
+            Btn('Italic', variant='secondary', aria_pressed='false'),
+            Btn('Underline', variant='secondary', aria_pressed='false', disabled=True),
+            aria_label='Text style'))
 
 # %% #252086a2
 @hypelt(sel='button:is([copyfor], [copy])')
@@ -131,14 +170,24 @@ def Copy(
 ):
     "Copy fixed text or an element's value or text to the clipboard"
     if not c: attrs.setdefault('aria_label', 'Copy')
-    return Btn(CopyIcon(aria_hidden='true') + Check(), *c, copyfor=copyfor, copy=copy, variant=variant, icon=not c, **attrs)
+    return Btn(
+        CopyIcon(aria_hidden='true') + Check(),
+        *c,
+        copyfor=copyfor, copy=copy, variant=variant, icon=not c, **attrs)
 
 # %% #acef1e53
 @example(Copy)
 def _copy_example():
     key, cmd = unqid(), unqid()
-    return Stack(Group(Input(value='sk-live-4f9c2e7b1a0d', readonly=True, id=key, aria_label='API key'), Copy(copyfor=key), inset=True),
-        Cluster(Code('pip install answerui-py', id=cmd), Copy('Copy', copyfor=cmd, variant='secondary'), cls='gap-2'),
+    return Stack(
+        Group(
+            Input(value='sk-live-4f9c2e7b1a0d', readonly=True, id=key, aria_label='API key'),
+            Copy(copyfor=key),
+            inset=True),
+        Cluster(
+            Code('pip install answerui-py', id=cmd),
+            Copy('Copy', copyfor=cmd, variant='secondary'),
+            cls='gap-2'),
         style='inline-size: 24rem')
 
 # %% #5758d4d7
@@ -150,7 +199,10 @@ def Switch(**attrs):
 # %% #664f6ea9
 @example(Switch)
 def _switch_example():
-    return Cluster(Switch(aria_label='Off'), Switch(checked=True, aria_label='On'), Switch(disabled=True, aria_label='Disabled'))
+    return Cluster(
+        Switch(aria_label='Off'),
+        Switch(checked=True, aria_label='On'),
+        Switch(disabled=True, aria_label='Disabled'))
 
 # %% #19d571f7
 @hypelt(sel='input[checkbox]')
@@ -168,14 +220,20 @@ def Radio(**attrs):
 # %% #89e76df1
 @example(Checkbox)
 def _checkbox_example():
-    return Cluster(Checkbox(aria_label='Unchecked'), Checkbox(checked=True, aria_label='Checked'),
-        Checkbox(disabled=True, aria_label='Disabled'), Checkbox(checked=True, disabled=True, aria_label='Checked and disabled'))
+    return Cluster(
+        Checkbox(aria_label='Unchecked'),
+        Checkbox(checked=True, aria_label='Checked'),
+        Checkbox(disabled=True, aria_label='Disabled'),
+        Checkbox(checked=True, disabled=True, aria_label='Checked and disabled'))
 
 
 # %% #bcd64d9e
 @example(Radio)
 def _radio_example():
-    return Cluster(Radio(name='r', aria_label='Unchecked'), Radio(name='r', checked=True, aria_label='Checked'), Radio(name='rd', checked=True, disabled=True, aria_label='Checked and disabled'))
+    return Cluster(
+        Radio(name='r', aria_label='Unchecked'),
+        Radio(name='r', checked=True, aria_label='Checked'),
+        Radio(name='rd', checked=True, disabled=True, aria_label='Checked and disabled'))
 
 # %% #8c8415b9
 @hypelt(sel='input[range]')
@@ -186,7 +244,10 @@ def Range(**attrs):
 # %% #03205def
 @example(Range)
 def _range_example():
-    return Stack(Range(value=35, aria_label='Brightness'), Range(value=65, disabled=True, aria_label='Locked'), Range(min=0, max=10, value=8, aria_label='Rating'),
+    return Stack(
+        Range(value=35, aria_label='Brightness'),
+        Range(value=65, disabled=True, aria_label='Locked'),
+        Range(min=0, max=10, value=8, aria_label='Rating'),
         Range(min=-10, max=0, value=-5, aria_label='Offset'),
         style='inline-size:16rem')
 
@@ -215,7 +276,10 @@ def Field(
     if descriptions:
         ids = [target.get('aria-describedby', ''), *(o.id for o in descriptions)]
         target(aria_describedby=' '.join(filter(None, ids)))
-    return Div(Label(label, fr=target.id), Div(control, field_control=True), *descriptions,
+    return Div(
+        Label(label, fr=target.id),
+        Div(control, field_control=True),
+        *descriptions,
         field=True, field_inline=target.get('type') in ('checkbox', 'radio'), **attrs)
 
 
@@ -232,7 +296,10 @@ def _field_example():
         Field('Weekly digest', Radio(name='digest', checked=True)),
         Field('Volume', Range(name='volume')),
         Field('Region', Input(name='region', value='Locked', disabled=True)),
-        Field('Username', Input(name='username', value='taken'), hint='Shown on your profile.', error='That name is in use.'),
+        Field(
+            'Username',
+            Input(name='username', value='taken'),
+            hint='Shown on your profile.', error='That name is in use.'),
         Cluster(Btn('Save', type='submit'), Btn('Cancel', variant='secondary'), cls='gap-2'),
         stack=True)
 
@@ -246,7 +313,8 @@ def Fieldset(*c, **attrs):
 # %% #883b478c
 @example(Fieldset)
 def _fieldset_example():
-    return Fieldset(Legend('Notifications'),
+    return Fieldset(
+        Legend('Notifications'),
         Field('Email me about mentions', Checkbox(checked=True)),
         Field('Email me a weekly digest', Checkbox()),
         stack=True, cls='gap-2')

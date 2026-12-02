@@ -36,18 +36,38 @@ def NavBar(
 ):
     "A brand, navigation links and actions sharing a responsive row"
     id = unqid()
-    toggle = Btn(Menu(aria_hidden='true'), icon=True, variant='quiet', navbar_toggle=True,
-        aria_controls=id, aria_expanded='false', aria_label='Navigation') if collapse and c else None
-    return Header(Div(A(brand, href=href, navbar_brand=True), toggle, Nav(*c, id=id, aria_label=label),
-        Div(*listify(end), navbar_end=True) if end else None, navbar_row=True),
+    toggle = Btn(
+        Menu(aria_hidden='true'),
+        icon=True, variant='quiet', navbar_toggle=True, aria_controls=id,
+        aria_expanded='false', aria_label='Navigation') if collapse and c else None
+    return Header(
+        Div(
+            A(brand, href=href, navbar_brand=True),
+            toggle,
+            Nav(*c, id=id, aria_label=label),
+            Div(*listify(end), navbar_end=True) if end else None,
+            navbar_row=True),
         navbar=True, navbar_align=align, navbar_sticky=sticky, navbar_vivid=vivid,
         navbar_collapse=collapse, ui_theme=theme, **attrs)
 
 # %% #78679da4
-def _links(): return A('Overview', href='#', aria_current='page'), A('Inventory', href='#'), A('Customers', href='#'), A('Products', href='#')
+def _links():
+    return (
+        A('Overview', href='#', aria_current='page'),
+        A('Inventory', href='#'),
+        A('Customers', href='#'),
+        A('Products', href='#'))
 
 @example(NavBar)
 def _navbar_example():
-    return NavBar('Acme', *_links(), Div(Input(type='search', placeholder='Search...', aria_label='Search'), role='search'),
-        end=Dropdown(Btn(Avatar('Ada Lovelace', style='--avatar-size: 1.75rem'), aria_label='Account'),
-            A('Profile', href='#'), A('Settings', href='#'), Hr(), Btn('Sign out')), collapse=True)
+    return NavBar(
+        'Acme',
+        *_links(),
+        Div(Input(type='search', placeholder='Search...', aria_label='Search'), role='search'),
+        end=Dropdown(
+            Btn(Avatar('Ada Lovelace', style='--avatar-size: 1.75rem'), aria_label='Account'),
+            A('Profile', href='#'),
+            A('Settings', href='#'),
+            Hr(),
+            Btn('Sign out')),
+        collapse=True)

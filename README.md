@@ -61,7 +61,11 @@ reg.serve(served_app);
 Each Python constructor renders standard HTML with a semantic attribute. Below, [`Card`](https://AnswerDotAI.github.io/answerui/python_components/surfaces.html#card) renders `<section card>` and [`Stack`](https://AnswerDotAI.github.io/answerui/python_components/layout.html#stack) wraps the children in `<div stack>` to space them vertically:
 
 ```python
-page = Card(Stack(H2('Profile'), Field('Name', Input(name='name', id='profile-name')), Cluster(Btn('Save'), Btn('Cancel', variant='secondary'))))
+page = Card(
+    Stack(
+        H2('Profile'),
+        Field('Name', Input(name='name', id='profile-name')),
+        Cluster(Btn('Save'), Btn('Cancel', variant='secondary'))))
 demo(page)
 ```
 

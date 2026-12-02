@@ -24,7 +24,10 @@ def Card(*c, **attrs):
 # %% #f04c3357
 @example(Card)
 def _card_example():
-    return Card(H3('Shared workspace'), P('Keep your projects and notes together in one place.'), stack=True)
+    return Card(
+        H3('Shared workspace'),
+        P('Keep your projects and notes together in one place.'),
+        stack=True)
 
 # %% #6e562a01
 @hypelt(sel='[badge]')
@@ -35,8 +38,13 @@ def Badge(*c, variant=None, **attrs):
 # %% #912f503f
 @example(Badge)
 def _badge_example():
-    return Cluster(Badge('New'), Badge('Draft', variant='secondary'), Badge('Active', ui_tone='success'),
-        Badge('Pending', ui_tone='warning'), Badge('Failed', ui_tone='danger'), Badge('Preview', ui_tone='info'),
+    return Cluster(
+        Badge('New'),
+        Badge('Draft', variant='secondary'),
+        Badge('Active', ui_tone='success'),
+        Badge('Pending', ui_tone='warning'),
+        Badge('Failed', ui_tone='danger'),
+        Badge('Preview', ui_tone='info'),
         cls='gap-2')
 
 # %% #5250078c
@@ -56,7 +64,10 @@ def Avatar(
 # %% #58f4956e
 @example(Avatar)
 def _avatar_example():
-    return Cluster(Avatar('Ada Lovelace'), Avatar('Grace Hopper'), Avatar('Prince'),
+    return Cluster(
+        Avatar('Ada Lovelace'),
+        Avatar('Grace Hopper'),
+        Avatar('Prince'),
         Avatar('Alan Turing', style='--avatar-size: 3.5rem'))
 
 # %% #9886b109
@@ -68,8 +79,11 @@ def Inset(*c, **attrs):
 # %% #fde48b82
 @example(Inset)
 def _inset_example():
-    return Stack(Inset(P('Changes apply when the instance restarts.'), stack=True),
-        Inset(P('Auto top-up will pause once your monthly limit is reached.'), ui_tone='warning', stack=True))
+    return Stack(
+        Inset(P('Changes apply when the instance restarts.'), stack=True),
+        Inset(
+            P('Auto top-up will pause once your monthly limit is reached.'),
+            ui_tone='warning', stack=True))
 
 # %% #c64232eb
 @hypelt(sel='details[disclosure]')
@@ -89,5 +103,9 @@ def Accordion(*c, **attrs):
 # %% #fb9fe1e1
 @example(Accordion)
 def _accordion_example():
-    return Accordion(Disclosure('Where are files saved?', P('Inside your workspace volume.'), name='faq', open=True),
+    return Accordion(
+        Disclosure(
+            'Where are files saved?',
+            P('Inside your workspace volume.'),
+            name='faq', open=True),
         Disclosure('Can I resize RAM later?', P('Yes, in instance settings.'), name='faq'))

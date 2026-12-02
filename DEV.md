@@ -12,6 +12,39 @@ The HTML lessons use `answerui.preview.preview` to show a markup string in an is
 
 In a fastws workspace, include `AnswerDotAI/answerui[dev]` in the repo list. `ws-sync` installs the Python development dependencies, links the npm package and exports its assets before building dependent apps. Consumers declare an ordinary `@answerdotai/answerui` dependency without sibling paths or aliases. Outside the workspace, use the published package or a built package artifact.
 
+## Formatting HTML builders
+
+Format Python HTML-builder calls in notebooks and examples using width-driven line breaks and Lisp-style closing parentheses:
+
+1. Keep a call on one line when the full line (including indentation and any attached closing parentheses) fits within 90-100 characters and has no multi-line argument.
+2. When a call exceeds that width or contains a multi-line argument, break after `(` with 4-space indentation and put each positional child on its own line.
+3. Group trailing keyword attributes together on one line after the last positional child. Wrap the attributes only when they exceed the line width.
+4. Never put `)` on a line by itself. Omit trailing commas and attach all closing parentheses to the end of the last argument line (`))))`).
+
+```python
+page = Card(
+    Stack(
+        H2('Profile'),
+        Field('Name', Input(name='name', id='profile-name')),
+        Cluster(Btn('Save'), Btn('Cancel', variant='secondary'))))
+```
+
+```python
+Form(
+    Field('Email', Input(type='email', name='email')),
+    Btn('Sign in', type='submit'),
+    hx_post=signin, stack=True)
+```
+
+To keep attributes at the top of a container instead of at the end, pass them in a first call and chain the children onto the returned `FT` element (`Div(attrs...)(children...)`). Format the children call with the same rules:
+
+```python
+Div(id='profile', stack=True)(
+    H2('Profile'),
+    Field('Name', Input(name='name', id='profile-name')),
+    Cluster(Btn('Save'), Btn('Cancel', variant='secondary')))
+```
+
 ## Release
 
 The Python version in `answerui/__init__.py` and the npm version in `package.json` are kept together by Fastship. `ship-release` tags the current version. The tag workflow exports the assets, publishes `@answerdotai/answerui` to npm and `answerui-py` to PyPI, and creates the GitHub release; SwiftPM resolves the Swift package directly from those same `v*` GitHub tags. Fastship advances both version files for the next release.

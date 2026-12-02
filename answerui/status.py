@@ -41,8 +41,14 @@ def Alert(
 def _alert_example():
     return Stack(
         Alert('Your changes have been saved.', ui_tone='success', dismissible=True),
-        Alert(H3('Storage is nearly full'), P('Remove unused files or choose a larger plan.'), ui_tone='warning'),
-        Alert('The upload failed. Your original file has not changed.', A('Review amount', href='#amount'), ui_tone='danger', dismissible=True))
+        Alert(
+            H3('Storage is nearly full'),
+            P('Remove unused files or choose a larger plan.'),
+            ui_tone='warning'),
+        Alert(
+            'The upload failed. Your original file has not changed.',
+            A('Review amount', href='#amount'),
+            ui_tone='danger', dismissible=True))
 
 # %% #afc1d55a
 @hypelt(sel='[toaster]')
@@ -69,11 +75,19 @@ def Toast(
 @example(Toast)
 def _toast_example():
     id = unqid()
-    response = Append('[toaster]', Toast('Your changes have been saved.', ui_tone='success'),
-        Toast('The upload failed. Your original file has not changed.', life=None, ui_tone='danger'))
-    return Div(Btn('Deliver notifications', variant='secondary',
-        hx_on_click=f"htmx.swap({{target: this, text: document.getElementById('{id}').innerHTML, swap: 'none'}})"),
-        Template(response, id=id), Toaster())
+    response = Append(
+        '[toaster]',
+        Toast('Your changes have been saved.', ui_tone='success'),
+        Toast(
+            'The upload failed. Your original file has not changed.',
+            life=None, ui_tone='danger'))
+    return Div(
+        Btn(
+            'Deliver notifications',
+            variant='secondary',
+            hx_on_click=f"htmx.swap({{target: this, text: document.getElementById('{id}').innerHTML, swap: 'none'}})"),
+        Template(response, id=id),
+        Toaster())
 
 # %% #fd43c227
 toasts_key = 'aui_toasts'
@@ -109,7 +123,8 @@ def Progress(*c, **attrs):
 # %% #28967652
 @example(Progress)
 def _progress_example():
-    return Stack(Label('Importing files', Progress(value=40, max=100), stack=True, cls='gap-1'),
+    return Stack(
+        Label('Importing files', Progress(value=40, max=100), stack=True, cls='gap-1'),
         Label('Waiting for the server', Progress(), stack=True, cls='gap-1'))
 
 
@@ -133,6 +148,10 @@ def Skeleton(**attrs):
 # %% #744ad1f6
 @example(Skeleton)
 def _skeleton_example():
-    return Stack(P('Loading the project summary…'),
-        Card(Skeleton(style='inline-size: 40%; block-size: 1.5em'), Skeleton(), Skeleton(style='inline-size: 75%'),
+    return Stack(
+        P('Loading the project summary…'),
+        Card(
+            Skeleton(style='inline-size: 40%; block-size: 1.5em'),
+            Skeleton(),
+            Skeleton(style='inline-size: 75%'),
             aria_busy='true', stack=True))

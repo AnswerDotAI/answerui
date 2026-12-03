@@ -141,16 +141,16 @@ Rules:
 
 ## Previews in notebooks
 
-`demo(page)` returns a [`Preview`](https://AnswerDotAI.github.io/answerui/python_components/demo.html#preview) with two MIME representations: an HTML iframe containing the full stylesheet and browser scripts, and a Markdown block of the HTML markup. Because each iframe embeds the entire stylesheet, committing them would bloat notebooks and churn diffs on every stylesheet edit. [`Preview._repr_mimebundle_`](https://AnswerDotAI.github.io/answerui/python_components/demo.html#preview._repr_mimebundle_) sets nbdev's `strip` metadata flag on the HTML output. When you run `nbdev-clean`, it strips the iframe and keeps the Markdown markup in git. In a fresh clone, run the notebook cells to display the iframes again.
+`demo(page)` returns a [`Preview`](https://AnswerDotAI.github.io/answerui/python_components/demo.html#preview) with two MIME representations: an HTML iframe containing the full stylesheet and browser scripts, and a Markdown block of the HTML markup. Because each iframe embeds the entire stylesheet, committing them would bloat notebooks and churn diffs on every stylesheet edit. [`Preview._repr_mimebundle_`](https://AnswerDotAI.github.io/answerui/python_components/demo.html#preview._repr_mimebundle_) sets the `strip` metadata flag on the HTML output. When you run `ship-clean`, it strips the iframe and keeps the Markdown markup in git. In a fresh clone, run the notebook cells to display the iframes again.
 
-For the docs, set `exec_all` in `pyproject.toml`:
+For the docs, set `exec-all` in `pyproject.toml`:
 
 ```toml
-[tool.nbdev]
-exec_all = true
+[tool.fastship]
+exec-all = true
 ```
 
-`nbdev-docs` then executes every notebook and renders each iframe from the current code.
+`ship-docs` then executes every notebook and renders each iframe from the current code.
 
 ## With an LLM
 

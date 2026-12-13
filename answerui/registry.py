@@ -170,7 +170,7 @@ class Hyperelement:
 
     def __repr__(self): return f'{self.__name__} [{self.sel}]'
 
-    def _repr_markdown_(self):
+    def _reference(self):
         name = self.__name__
         sig = str(self.__signature__)
         parts = [f'### `{name}{sig}`', self.__doc__, f'Root selector: `{self.sel}`.']
@@ -180,6 +180,9 @@ class Hyperelement:
         rules = [f'- `{k}` ({r.layer})' + (f': {r.doc}' if r.doc and r.doc != self.__doc__ else '') for k,r in self.rules.items() if r.variant is None]
         parts.append('Rules:\n' + '\n'.join(rules))
         return '\n\n'.join(p for p in parts if p)
+
+    def __pyskill_doc__(self): return self._reference()
+    def _repr_markdown_(self): return self._reference()
 
 # %% #71dedec6
 @patch

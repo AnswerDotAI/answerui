@@ -11,6 +11,7 @@ __all__ = ['Popover', 'Dropdown', 'Dialog', 'Tooltip']
 
 # %% #cc79711b
 from fasthtml.common import Div, Span, A, P, Small, H2, Hr, FT, unqid, Dialog as _Dialog
+from fastlucide.icons import Check
 from .registry import hypelt
 from .controls import Btn
 from .layout import Stack, Cluster
@@ -45,6 +46,8 @@ def Dropdown(
     for c in acts:
         c(menu_item=True)
         if c.tag == 'button' and 'popovertarget' not in c.attrs: c(popovertarget=id, popovertargetaction='hide')
+        if str(c.get('aria-pressed')).lower() == 'true' and not any(isinstance(x, FT) and 'menu-check' in x.attrs for x in c.children):
+            c.children = (Check(menu_check=True, aria_hidden='true'), *c.children)
     return trigger(type='button', popovertarget=id), Div(*items, popover='auto', popup=True, dropdown=True, id=id, **attrs)
 
 # %% #516efdb7

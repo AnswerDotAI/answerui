@@ -4,7 +4,6 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "answerui-py"
-dynamic = ["version"]
 description = "Styles and browser behavior for semantic HTML, with FastHTML components"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,6 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = ["fastcore>=2.2.47", "python-fasthtml>=0.15.1", "fastlucide"]
+version = "0.0.14"
 
 [project.optional-dependencies]
 dev = ["fastship", "numpy", "scipy", "matplotlib", "pandas"]
@@ -29,9 +29,6 @@ answerui = "answerui.skill"
 
 [project.entry-points.fastship]
 answerui = "answerui._modidx:d"
-[tool.setuptools.dynamic]
-version = {attr = "answerui.__version__"}
-
 [tool.setuptools.packages.find]
 include = ["answerui", "answerui.*"]
 

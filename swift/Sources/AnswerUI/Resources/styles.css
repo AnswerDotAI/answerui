@@ -68,6 +68,10 @@
       --relief: 1;
       --motion: 150ms;
       --ease: cubic-bezier(.2, 0, 0, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-inline-start: env(safe-area-inset-left, 0px);
+      --safe-inline-end: env(safe-area-inset-right, 0px);
       @media (prefers-reduced-motion: reduce) { --motion: 0ms; }
     }
 
@@ -346,6 +350,10 @@
         &[copied] > svg > use:first-child { display: none; }
         &[copied] > svg > use:last-child { display: inline; }
       }
+      @media (pointer: coarse) {
+        min-block-size: 2.75rem; min-inline-size: 2.75rem;
+        &:where([btn-size=sm]) { min-block-size: 2.25rem; min-inline-size: 2.25rem; }
+      }
       @media (prefers-reduced-motion: reduce) {
         transition: none;
         &:where([aria-busy=true], .htmx-request)::after { animation-duration: 2s, 0s; }
@@ -606,7 +614,7 @@
     :where(:scope, *)[navbar] {
       padding: var(--space-2) var(--space); border-block-end: 1px solid var(--color-border);
       background: var(--color-background); color: var(--color-text);
-      &[navbar-sticky] { position: sticky; inset-block-start: 0; z-index: 10; }
+      &[navbar-sticky] { position: sticky; inset-block-start: 0; z-index: 10; padding-block-start: calc(var(--space-2) + var(--safe-top)); }
       &[navbar-vivid] {
         --face: var(--color-accent); background: var(--face); color: var(--color-on-accent);
         > [navbar-row] > nav > a[aria-current=page] { background: var(--tint); color: inherit; }
@@ -710,7 +718,16 @@
       &:is([dialog-side='start'], [dialog-side='end']) {
         inset: 0; inset-inline-start: auto; translate: none; block-size: 100dvh; max-block-size: none;
         inline-size: min(var(--drawer-size, 24rem), 100vw); border-radius: 0; border-block: 0; border-inline-end: 0;
+        padding-block: calc(var(--space1) + var(--safe-top)) calc(var(--space1) + var(--safe-bottom));
         --dialog-entry: ui-drawer-enter; --slide: 100%;
+        > [dialog-close] { inset-block-start: calc(var(--space1) + var(--safe-top)); }
+        @media (display-mode: standalone) { block-size: 100vh; }
+      }
+      &[dialog-side='bottom'] {
+        margin: auto auto 0; inline-size: min(32rem, 100vw); max-block-size: calc(100dvh - var(--safe-top) - var(--space));
+        border-radius: var(--radius1) var(--radius1) 0 0; border-block-end: 0;
+        padding-block-end: calc(var(--space1) + var(--safe-bottom));
+        --dialog-entry: ui-sheet-enter;
       }
       &[dialog-side='start'] {
         inset-inline: 0 auto; border-inline: 0; border-inline-end: 1px solid var(--color-border); --slide: -100%;
@@ -767,12 +784,18 @@
         visibility: hidden; opacity: 0; transition: opacity var(--motion) var(--ease) 150ms, visibility 0s linear calc(var(--motion) + 150ms);
         @supports not (position-area: center) { position: absolute; inset: auto auto 100% 0; }
       }
-      &:is(:hover, :has(:focus-visible)) > [role=tooltip] { visibility: visible; opacity: 1; transition: none; }
+      &:has(:focus-visible) > [role=tooltip] { visibility: visible; opacity: 1; transition: none; }
+      @media (hover: hover) {
+        &:hover > [role=tooltip] { visibility: visible; opacity: 1; transition: none; }
+      }
     }
-    :root:has([tooltip]:is(:hover, :has(:focus-visible))) [tooltip]:not(:hover, :has(:focus-visible)) > [role=tooltip] { transition: none; }
+    @media (hover: hover) {
+      :root:has([tooltip]:is(:hover, :has(:focus-visible))) [tooltip]:not(:hover, :has(:focus-visible)) > [role=tooltip] { transition: none; }
+    }
 
     @keyframes ui-dialog-enter { from { opacity: 0; transform: translateY(var(--space-2)); } }
     @keyframes ui-drawer-enter { from { transform: translateX(var(--slide)); } }
+    @keyframes ui-sheet-enter { from { transform: translateY(100%); } }
     @keyframes ui-floating-enter { from { opacity: 0; transform: translateY(-2px); } }
 
     :where(:scope, *)[tabs] {
@@ -818,15 +841,15 @@
       &[ui-tone]:not([ui-tone='neutral']) { --face: var(--v-3); color: var(--v2); border-color: var(--v-2); }
     }
     :where(:scope, *)[toaster] {
-      position: fixed; z-index: 45; inset-block-start: var(--space); inset-inline-end: var(--space);
+      position: fixed; z-index: 45; inset-block-start: calc(var(--space) + var(--safe-top)); inset-inline-end: calc(var(--space) + var(--safe-inline-end));
       display: grid; gap: var(--space-2); inline-size: min(22rem, calc(100vw - 2 * var(--space))); pointer-events: none;
       &[popover] {
-        inset: auto; inset-block-start: var(--space); inset-inline-end: var(--space); margin: 0;
+        inset: auto; inset-block-start: calc(var(--space) + var(--safe-top)); inset-inline-end: calc(var(--space) + var(--safe-inline-end)); margin: 0;
         padding: var(--space-3); border: 0; background: none; overflow: visible; color: inherit;
         &:not(:popover-open) { display: none; }
       }
-      &:is([toaster-position='bottom-end'], [toaster-position='bottom-start']) { inset-block: auto var(--space); }
-      &:is([toaster-position='top-start'], [toaster-position='bottom-start']) { inset-inline: var(--space) auto; }
+      &:is([toaster-position='bottom-end'], [toaster-position='bottom-start']) { inset-block: auto calc(var(--space) + var(--safe-bottom)); }
+      &:is([toaster-position='top-start'], [toaster-position='bottom-start']) { inset-inline: calc(var(--space) + var(--safe-inline-start)) auto; }
     }
 
     @keyframes ui-toast-lifetime { from { opacity: 1; } to { opacity: 1; } }

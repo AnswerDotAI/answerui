@@ -67,6 +67,11 @@ for (const type of ['focusout', 'invalid']) document.addEventListener(type, even
 }, {capture: type === 'invalid'});
 
 document.addEventListener('click', async event => {
+  if (!('closedBy' in HTMLDialogElement.prototype) && event.target instanceof HTMLDialogElement
+      && event.target.matches('dialog[dialog][closedby=any]') && event.target.open) {
+    const r = event.target.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) event.target.close();
+  }
   const button = event.target.closest('button');
   if (!button) return;
   if (button.hasAttribute('dismiss')) button.closest('[alert], [toast]')?.remove();
@@ -98,6 +103,19 @@ for (const type of ['htmx:after:settle', 'htmx-after-settle']) document.addEvent
   const target = event.target, dialog = target?.closest?.('dialog[dialog]');
   if (dialog?.isConnected && target !== dialog && !dialog.open && event.detail?.newContent?.some(n => n.childNodes?.length || n.textContent?.trim())) dialog.showModal();
 });
+if (window.visualViewport) {
+  const syncViewport = () => {
+    if (!document.querySelector('[viewport-fit]')) return;
+    const de = document.documentElement, vv = window.visualViewport;
+    const kb = (window.innerHeight - vv.height) > 100;
+    de.toggleAttribute('data-kb-open', kb);
+    if (kb) { de.style.setProperty('--ui-vvh', vv.height + 'px'); de.style.setProperty('--ui-vvt', vv.offsetTop + 'px'); }
+    else { de.style.removeProperty('--ui-vvh'); de.style.removeProperty('--ui-vvt'); }
+  };
+  window.visualViewport.addEventListener('resize', syncViewport);
+  window.visualViewport.addEventListener('scroll', syncViewport);
+  document.addEventListener('DOMContentLoaded', syncViewport);
+}
 
 const mounted = new WeakMap();
 const tabs = '[tabs], [tabs] [role=tablist]';

@@ -30,6 +30,7 @@ Namespaced options belong to their named skin. Native and ARIA attributes remain
 |---|---|---|
 | `[ui]` container | Theme | `ui-theme`; CSS theme variables |
 | `[stack]`, `[cluster]`, `[grid]`, `[flow]` | Stack, Cluster, Grid, Flow | `--gap`, `--grid-min`, `--flow-space`; Cluster also `--cluster-wrap`, `--cluster-justify`, `--cluster-align` |
+| `[app-viewport]` | `<main app-viewport {@attach mountViewport}>` | Tracks the unzoomed visual viewport (`--app-height`, `--app-top`). The keyboard estimate only sets `data-keyboard-open` to collapse `--safe-bottom`. |
 | `[card][stack]` | Card | `[card]` alone leaves layout to its parent |
 | `[inset]` | Inset | Left-bordered panel for conditional form fields or inset callout text |
 | `[badge]` | Badge | `badge-variant="secondary"` |
@@ -41,7 +42,7 @@ Namespaced options belong to their named skin. Native and ARIA attributes remain
 | `progress[progress]` | Progress | Native `value`/`max`; omit value for indeterminate progress |
 | `[spinner]`, `[skeleton]` | Spinner, Skeleton | Visible spinner label; decorative skeleton |
 | `[navbar]` | NavBar | `navbar-align`; boolean `navbar-sticky`, `navbar-vivid`, `navbar-collapse`; `[navbar-row]`, `[navbar-brand]`, `[navbar-end]`, `[navbar-toggle]` |
-| `[btn]` on button or link | Button, ButtonLink, IconButton | `btn-variant="primary|secondary|quiet|editable"`, `btn-size="sm|md|lg"`, boolean `btn-icon` |
+| `[btn]` on button or link | Button, ButtonLink, IconButton | `btn-variant="primary|secondary|quiet|editable"`, `btn-size="sm|md|lg"`, boolean `btn-icon`; coarse pointers enforce `--touch-target` (`2.75rem`, `2.25rem` on `sm`, `0px` in inset groups) |
 | `input[input]`, `textarea[textarea]`, `select[select]` | Input, Textarea, Select | Native value, validation and disabled state; boolean `chars` + `--ui-chars` for expected character width |
 | `input[checkbox]`, `input[radio]`, `input[switch]`, `input[range]` | Checkbox, Radio, Switch, Range | Native type/role/state; `--ui-range-fill` for a filled custom track |
 | `[field]` | Field | Boolean `field-inline`; `[field-control]` |
@@ -50,8 +51,8 @@ Namespaced options belong to their named skin. Native and ARIA attributes remain
 | `[toolbar]` | Toolbar | Unadorned, spaced action row with a named group role |
 | `[responsive-toolbar]` on `[toolbar]` | ResponsiveToolbar | `[toolbar-actions]`, `[toolbar-group]`, `[toolbar-menu]`; switches to menus when the actions do not fit |
 | `[responsive-layout]` | — | Named `ui-layout` container; `.ui-wide-only` / `.ui-compact-only` hide presentations below/above 48rem |
-| `[breadcrumb]` | Breadcrumb | `items: {label, href}[]`; last item is current, compact ancestor menu uses full labels/links |
-| `dialog[dialog]` | Dialog | `dialog-side="center|start|end"`; native modal focus and backdrop |
+| `[breadcrumb]` | Breadcrumb | `items: {label, href}[]`, `collapseLabel`; last item is current, compact ancestor menu uses full labels/links |
+| `dialog[dialog]` | Dialog | `dialog-side="center|start|end|bottom"`, boolean `dialog-sheet` (responsive bottom sheet `<40rem`), `--dialog-size`, `--drawer-size`; native modal focus, backdrop, and `closedby` fallback via `mountDialog` |
 | `[popup][popover]` | Popover | Native trigger and light dismissal; positioning follows the available viewport |
 | `[dropdown][popover]`, `[menu-item]` | DropdownMenu, MenuItem | Native links/buttons; `aria-pressed` for toggle buttons; native `details[option-group]` for nested choices |
 | `[tooltip]` containing `[role=tooltip]` | Tooltip | CSS hover/focus description; trigger retains its own accessible name |
@@ -82,7 +83,7 @@ Layout helpers are `flex`, `flex-col`, `flex-wrap`, `items-center`, `justify-bet
 
 `ui-theme="light|dark"` forces a scheme. Theme's `mode="system"` omits the attribute and keeps the inherited scheme; the document default follows the browser. `ui-tone="accent|neutral|danger|warning|success|info"` is a universal palette operation on any subtree, independent of component identity. Accent inherits the current hue; semantic tones use `--hue-danger`, `--hue-warning`, `--hue-success` and `--hue-info`; neutral uses the neutral ladder. Svelte `mode` and `tone` props emit these shared attributes.
 
-Theme props `hue`, `space`, `text`, `radius` and `relief` set `--hue`, `--space`, `--text`, `--radius` and `--relief`. These CSS variables work directly in plain HTML. Local spacing/text/radius scales rederive from them. `--face` and `--relief` determine bevels and shadows; `--relief: 0` makes surfaces flat. `--motion` and `--ease` control transitions; reduced-motion preference disables shared motion. Palette values and their OKLCH calculations are unchanged.
+Theme props `hue`, `space`, `text`, `radius` and `relief` set `--hue`, `--space`, `--text`, `--radius` and `--relief`. These CSS variables work directly in plain HTML. Local spacing/text/radius scales rederive from them. `--face` and `--relief` determine bevels and shadows; `--relief: 0` makes surfaces flat. `--motion` and `--ease` control transitions; reduced-motion preference disables shared motion. `--safe-top`, `--safe-bottom`, `--safe-inline-start` and `--safe-inline-end` expose device safe-area insets (swapping inline edges under `:dir(rtl)`), and `--viewport-height` resolves `100dvh` (`100vh` on iOS standalone PWAs). Palette values and their OKLCH calculations are unchanged.
 
 `ui-tone` also marks an arbitrary application hue context; its value need not be a registered semantic tone. For example `<button btn ui-tone="code" style="--hue:252">Run</button>` uses the existing palette at the app's code hue. The application owns category names and hue mappings. Put the context only on the control or area meant to change, not an entire message when its selection accent should stay independent.
 
@@ -115,9 +116,13 @@ Cluster adds `wrap` (default true), `justify` (default `start`) and `align` (def
 </Theme>
 ```
 
-Field's snippet supplies `{id, 'aria-describedby', 'aria-invalid'}` for a native marked control or wrapper. The application owns validation and inline-edit state. Controls retain `bind:value`, `bind:checked` and Checkbox's indeterminate binding. Button defaults to `type="button"`; a raw HTML button retains the native submit default. `busy` emits `aria-busy`; IconButton requires an accessible label.
+Field's snippet supplies `{id, 'aria-describedby', 'aria-invalid'}` for a native marked control or wrapper. The application owns validation and inline-edit state. Controls retain `bind:value`, `bind:checked`, `bind:ref` (`Input`, `Textarea`, `Select`, `Button`, `Dialog`, `Toolbar`), and Checkbox's indeterminate binding. Button defaults to `type="button"`; a raw HTML button retains the native submit default. `busy` emits `aria-busy`; IconButton requires an accessible label.
 
-NavBar retains brand/end snippets, native current-page links and bindable open state. Its disclosure appears when its actual links and controls cannot fit. Dialog, Popover, DropdownMenu and Tooltip pass trigger props to spread onto a native control or Button. Dialog supports Escape, a visible close button and drawers; the drawers also allow native light dismissal where supported. Popover and DropdownMenu use native Escape and light dismissal. Tooltips show on hover or keyboard focus without a JavaScript lifecycle or Escape handling. Tabs, Accordion and Disclosure retain their selection/open APIs. Toaster retains `bind:items` with `id`, `message`, optional `title`, `tone` and `duration`; application state owns notifications. Color alone adds no announcement role.
+NavBar retains brand/end snippets, native current-page links and bindable open state. Its disclosure appears when its actual links and controls cannot fit. Dialog, Popover, DropdownMenu and Tooltip pass trigger props to spread onto a native control or Button.
+
+Dialog opens a centred modal with a visible close button. Set `side="start"` or `side="end"` for a drawer, `side="bottom"` for a bottom sheet, or `sheet` to switch from a centred modal to a sheet below `40rem`. In every layout, Escape closes the modal by default. Set `closedby="any"` to allow backdrop clicks as well, or `closedby="none"` to require an explicit close action. Dialog resets `--touch-target` so compact toolbar sizing stops at the dialog boundary.
+
+Popover and DropdownMenu use native Escape and light dismissal. Tooltips show on hover (only on hover-capable pointers) or keyboard focus without a JavaScript lifecycle or Escape handling. Tabs, Accordion and Disclosure retain their selection/open APIs. Toaster retains `bind:items` with `id`, `message`, optional `title`, `tone` and `duration`; application state owns notifications. Color alone adds no announcement role.
 
 ResponsiveToolbar takes `label`, `groups` and `onaction(id, value)`. Each group has `label`, optional Lucide `icon` and `actions`. Wide groups show icon buttons separated by thin dividers; narrow groups each have one icon menu, defaulting to a hamburger. Allocate its width with the parent layout; it has no surface or padding of its own. Application commands and shortcuts stay outside the component.
 

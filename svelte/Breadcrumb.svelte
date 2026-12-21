@@ -6,7 +6,7 @@
   import IconButton from './IconButton.svelte';
   import MenuItem from './MenuItem.svelte';
 
-  let {items, label = 'Breadcrumb', children, class: className, ...rest} = $props();
+  let {items, label = 'Breadcrumb', collapseLabel = 'Parent items', children, class: className, ...rest} = $props();
   const parents = $derived(items.slice(0, -1)), current = $derived(items.at(-1));
   let host = $state(), row = $state(), links = $state(), menu = $state(), compact = $state(false), open = $state(false);
   $effect(() => {
@@ -26,7 +26,7 @@
     {#if parents.length}
       <span bind:this={menu} breadcrumb-collapse inert={!compact}>
         <DropdownMenu bind:open>
-          {#snippet trigger(props)}<IconButton {...props} label="Ancestor folders" variant="secondary" size="sm"><FolderTree size={16}/></IconButton>{/snippet}
+          {#snippet trigger(props)}<IconButton {...props} label={collapseLabel} variant="secondary" size="sm"><FolderTree size={16}/></IconButton>{/snippet}
           {#each parents as item}<MenuItem href={item.href}><span breadcrumb-ancestor>{item.label}</span></MenuItem>{/each}
         </DropdownMenu>
       </span>

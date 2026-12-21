@@ -212,7 +212,7 @@ d = { 'settings': { 'branch': 'main',
 docs = { 'Browser foundation': [ ( 'Palette',
                             'browser_foundation/palette.md',
                             'Generate gamut-checked OKLCH `light-dark()` neutral and vivid colour ladders, semantic '
-                            'tokens, and `nbs/palette.css` from `--hue` and `--neutral-hue`.'),
+                            'tokens, and `ship/palette.css` from `--hue` and `--neutral-hue`.'),
                           ( 'Typography and density',
                             'browser_foundation/typography.md',
                             'Independent text, spacing, and radius scales, base element styles, surface relief tokens, '

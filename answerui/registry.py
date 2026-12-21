@@ -118,6 +118,7 @@ class Registry:
     ):
         "Register a file that rules refer to by `url`, and return `url`. `Registry.serve` serves a copy of the file at `path` and replaces `url` with that copy's URL in the stylesheet and script"
         self.files[name] = (Path(path), url)
+        self.version += 1
         return url
 
     def __repr__(self): return f'Registry({len(self.rules)} rules, {len(self.elements)} elements)'
@@ -174,8 +175,8 @@ class Hyperelement:
         name = self.__name__
         sig = str(self.__signature__)
         parts = [f'### `{name}{sig}`', self.__doc__, f'Root selector: `{self.sel}`.']
-        if self.variants:
-            variants = [f'- `{attr}`: {r.doc}' for attr,r in self.variants.items()]
+        if variants := self.variants:
+            variants = [f'- `{attr}`: {r.doc}' for attr,r in variants.items()]
             parts.append('Declared variants:\n' + '\n'.join(variants))
         rules = [f'- `{k}` ({r.layer})' + (f': {r.doc}' if r.doc and r.doc != self.__doc__ else '') for k,r in self.rules.items() if r.variant is None]
         parts.append('Rules:\n' + '\n'.join(rules))

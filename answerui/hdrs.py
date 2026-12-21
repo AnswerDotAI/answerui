@@ -63,25 +63,24 @@ def serve(
     path='/answerui', # URL prefix the assets are served under
 ):
     "Serve content-hashed assets, adding their headers and the icon sprite sheet to `app`; returns the headers"
-    served, names, mimes = {}, {}, {'css': 'text/css', 'js': 'text/javascript'}
-    def local(body):
-        "`body` with each registered file's URL replaced by the URL of its served copy"
+    served, mimes = {}, {'css': 'text/css', 'js': 'text/javascript'}
+    @cache
+    def links(version):
+        bodies, urls = self.assets(), {}
         for name,(p,url) in self.files.items():
             data = p.read_bytes()
             fname = f'{hashlib.sha256(data).hexdigest()[:12]}-{name}'
             served[fname] = (data, mimetypes.guess_type(name)[0])
-            body = body.replace(url, f'{path}/{fname}')
-        return body
-    def link(ext):
-        key = ext, self.version
-        if key not in names:
-            body = local(self.assets()[ext])
-            names[key] = name = f'{_hash(body)}.{ext}'
+            bodies = {ext: body.replace(url, f'{path}/{fname}') for ext,body in bodies.items()}
+        for ext,body in bodies.items():
+            name = f'{_hash(body)}.{ext}'
             served[name] = (body, mimes[ext])
-        return f'{path}/{names[key]}'
+            urls[ext] = f'{path}/{name}'
+        return urls
+
     @app.get(f'{path}/{{name}}')
     def asset(name: str):
-        for ext in mimes: link(ext)
+        links(self.version)
         if name not in served: return Response(status_code=404)
         body, mime = served[name]
         return Response(body, media_type=mime, headers={'Cache-Control': 'public, max-age=31536000, immutable'})
@@ -94,7 +93,7 @@ def serve(
         if name not in files: return Response(status_code=404)
         return Response(files[name], media_type=mimetypes.guess_type(name)[0],
             headers={'Cache-Control': 'public, max-age=31536000, immutable'})
-    hdrs = (_Lazy(lambda: Link(rel='stylesheet', href=link('css'))), _Lazy(lambda: Script(src=link('js'))),
+    hdrs = (_Lazy(lambda: Link(rel='stylesheet', href=links(self.version)['css'])), _Lazy(lambda: Script(src=links(self.version)['js'])),
         Script(src=f'{shared}/browser.js', type='module'))
     app.hdrs, app.ftrs = [*app.hdrs, *hdrs], [*app.ftrs, *self.ftrs()]
     return hdrs

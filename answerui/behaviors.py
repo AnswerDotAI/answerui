@@ -57,10 +57,10 @@ def _spellings(ev):
     if ev == 'cleanup': return _cleanup
     if not ev.startswith('htmx:'): return [ev]
     name = ev[5:]
-    return uniqueify(['htmx:'+name.replace('-', ':'), 'htmx-'+name])
+    return ['htmx:'+name.replace('-', ':'), 'htmx-'+name]
 
 def _entry(r, fn):
-    ev = _event(r['ev'])
+    ev = r['ev']
     return f'{{sel: {dumps(r["sel"])}, evs: {dumps(_spellings(ev))}, cap: {dumps(r["cap"])}, init: {dumps(ev=="init")}, fn: {fn}}}'
 
 
@@ -70,7 +70,9 @@ def behaviors(self:Registry):
     "The effective behavior per (selector, event, capture): the last declared in registry order, with the key of the rule that declared it"
     res = {}
     for k,r in self.rules.items():
-        for b in r.on: res[(b['sel'], _event(b['ev']), b['cap'])] = dict(b, ev=_event(b['ev']), rule=k)
+        for b in r.on:
+            ev = _event(b['ev'])
+            res[b['sel'], ev, b['cap']] = dict(b, ev=ev, rule=k)
     return res
 
 @patch

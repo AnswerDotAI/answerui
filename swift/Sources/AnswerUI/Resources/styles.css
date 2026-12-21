@@ -68,7 +68,24 @@
       --relief: 1;
       --motion: 150ms;
       --ease: cubic-bezier(.2, 0, 0, 1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-inline-start: env(safe-area-inset-left, 0px);
+      --safe-inline-end: env(safe-area-inset-right, 0px);
+      --viewport-height: 100dvh;
+      @media (display-mode: standalone) {
+        @supports (-webkit-touch-callout: none) { --viewport-height: 100vh; }
+      }
       @media (prefers-reduced-motion: reduce) { --motion: 0ms; }
+    }
+
+    :where(:scope, *):is(:root, [dir]):dir(rtl) {
+      --safe-inline-start: env(safe-area-inset-right, 0px);
+      --safe-inline-end: env(safe-area-inset-left, 0px);
+    }
+    :where(:scope, *)[dir]:dir(ltr) {
+      --safe-inline-start: env(safe-area-inset-left, 0px);
+      --safe-inline-end: env(safe-area-inset-right, 0px);
     }
 
     :where(:scope, *), ::before, ::after {
@@ -271,6 +288,12 @@
     }
     :where(:scope, *):is([stack], [cluster]) > [grow] { flex: 1; min-inline-size: 0; min-block-size: 0; }
     :where(:scope, *)[toolbar] { display: flex; align-items: center; gap: var(--space-2); min-inline-size: 0; }
+    :where(:scope, *)[app-viewport] {
+      position: fixed; inset-inline: 0; inset-block-start: var(--app-top, 0px);
+      block-size: var(--app-height, var(--viewport-height, 100dvh)); overflow: hidden; overscroll-behavior: none;
+      background: var(--color-background); color: var(--color-text);
+      &[data-keyboard-open] { --safe-bottom: 0px; }
+    }
 
     :where(:scope, *)[flow] {
       --flow-space: .5em; display: grid; align-content: start; row-gap: var(--flow-space);
@@ -296,24 +319,24 @@
       border: 1px solid transparent; border-radius: var(--radius);
       background: var(--face); color: var(--color-on-accent); box-shadow: var(--bevel), var(--raised);
       font: inherit; font-weight: var(--weight1); line-height: var(--leading-1);
-      text-align: center; text-decoration: none; cursor: pointer;
+      text-align: center; text-decoration: none; cursor: pointer; touch-action: manipulation;
       transition: background var(--motion) var(--ease), box-shadow var(--motion) var(--ease), padding calc(var(--motion) / 2) var(--ease), opacity var(--motion) var(--ease);
 
       & > :where(span) { display: inline-flex; align-items: center; justify-content: inherit; gap: var(--space-2); }
-      &:where(:hover:not(:disabled)) { --face: var(--v1); }
+      @media (hover: hover) { &:where(:hover:not(:disabled)) { --face: var(--v1); } }
       &:where(:active:not(:disabled)) { --ui-press: calc(1px * var(--relief)); }
       &:where([btn-size=sm]) { --ui-pad-block: var(--space-3); --ui-pad-inline: var(--space-2); font-size: var(--text-1); }
       &:where([btn-size=lg]) { --ui-pad-block: var(--space-1); --ui-pad-inline: var(--space1); font-size: var(--text1); }
       &:where([btn-variant=secondary]) {
         --face: var(--color-surface); --ui-held-face: var(--color-surface); color: var(--color-text); border-color: var(--color-border);
-        &:where(:hover:not(:disabled)) { --face: var(--v-3); }
+        @media (hover: hover) { &:where(:hover:not(:disabled)) { --face: var(--v-3); } }
         &:where([aria-pressed=true], [aria-expanded=true], [aria-busy=true]) { --ui-held-face: var(--v-3); color: var(--v2); }
         &:where(.htmx-request) { --ui-held-face: var(--v-3); &::after { color: var(--v2); } }
       }
       &:where([btn-variant=quiet], [btn-variant=editable]) {
         --face: transparent; --ui-held-face: color-mix(in oklch, currentColor 12%, transparent); --ui-held-shadow: none;
         --ui-press: 0px; color: inherit; box-shadow: none;
-        &:where(:hover:not(:disabled)) { --face: var(--tint); }
+        @media (hover: hover) { &:where(:hover:not(:disabled)) { --face: var(--tint); } }
       }
       &:where([btn-variant=editable]) {
         --ui-pad-inline: var(--space-1); inline-size: 100%; justify-content: start; border-color: var(--n); border-style: dashed;
@@ -345,6 +368,10 @@
         & > svg > use:last-child { display: none; }
         &[copied] > svg > use:first-child { display: none; }
         &[copied] > svg > use:last-child { display: inline; }
+      }
+      @media (pointer: coarse) {
+        min-block-size: var(--touch-target, 2.75rem); min-inline-size: var(--touch-target, 2.75rem);
+        &:where([btn-size=sm]) { min-block-size: var(--touch-target, 2.25rem); min-inline-size: var(--touch-target, 2.25rem); }
       }
       @media (prefers-reduced-motion: reduce) {
         transition: none;
@@ -378,7 +405,7 @@
     :where(:scope, *):where([checkbox], [radio]) {
       --face: var(--color-background);
       appearance: none; display: inline-grid; place-content: center; flex: none;
-      inline-size: 1.15em; block-size: 1.15em; margin: 0; padding: 0;
+      inline-size: 1.15em; block-size: 1.15em; margin: 0; padding: 0; touch-action: manipulation;
       border: 1px solid var(--color-border); border-radius: var(--radius-1);
       background: var(--face); color: var(--color-accent); box-shadow: var(--sunken); vertical-align: middle;
       transition: background var(--motion) var(--ease), border-color var(--motion) var(--ease);
@@ -408,20 +435,20 @@
     :where(:scope, *):where([switch]) {
       --face: var(--color-background);
       appearance: none; display: inline-grid; align-items: center; flex: none;
-      inline-size: 2.75em; block-size: 1.5em; margin: 0; padding: 2px;
+      --ui-switch-w: 2.75em; --ui-switch-h: 1.5em; inline-size: var(--ui-switch-w); block-size: var(--ui-switch-h); margin: 0; padding: 2px; touch-action: manipulation;
       border: 1px solid var(--color-border); border-radius: var(--radius-full);
       background: var(--face); box-shadow: var(--bevel-in), var(--sunken); vertical-align: middle;
       transition: background var(--motion) var(--ease), box-shadow var(--motion) var(--ease);
       &::before {
         --face: var(--n-2);
-        content: ''; inline-size: calc(1.5em - 6px); block-size: calc(1.5em - 6px); border-radius: var(--radius-full);
+        content: ''; inline-size: calc(var(--ui-switch-h) - 6px); block-size: calc(var(--ui-switch-h) - 6px); border-radius: var(--radius-full);
         background: var(--face); box-shadow: var(--bevel), var(--raised);
         transition: translate var(--motion) var(--ease), background var(--motion) var(--ease);
       }
       &:checked {
         --face: var(--color-accent);
-        &::before { translate: 1.25em 0; --face: var(--color-on-accent); }
-        &:dir(rtl)::before { translate: -1.25em 0; }
+        &::before { translate: calc(var(--ui-switch-w) - var(--ui-switch-h)) 0; --face: var(--color-on-accent); }
+        &:dir(rtl)::before { translate: calc(var(--ui-switch-h) - var(--ui-switch-w)) 0; }
       }
       &:disabled {
         --face: var(--n-2); box-shadow: var(--bevel-in);
@@ -495,7 +522,7 @@
         & > :where([btn], [input], [textarea], [select], [affix]) { margin: 0; border-radius: var(--radius-1); }
         & > :where([input], [textarea], [select]) { border: 0; background: transparent; box-shadow: none; }
         & > :where([affix]) { border: 0; background: transparent; padding: 0 var(--space-3); }
-        & > :where([btn]) { --ui-pad-block: var(--space-3); --ui-pad-inline: var(--space-2); }
+        & > :where([btn]) { --ui-pad-block: var(--space-3); --ui-pad-inline: var(--space-2); --touch-target: 0px; }
       }
     }
     :where(:scope, *)[field] {
@@ -515,6 +542,15 @@
     :where(:scope, *):where([fieldset]) {
       min-inline-size: 0; margin: 0; padding: var(--space); border: 1px solid var(--color-border); border-radius: var(--radius);
       & > :where(legend) { padding-inline: var(--space-2); font-weight: var(--weight1); }
+    }
+    @media (pointer: coarse) {
+      :where(:scope, *):where([input], [textarea], [select]) { font-size: max(1rem, 1em); }
+      :where(:scope, *):where([checkbox], [radio]) {
+        inline-size: 1.35em; block-size: 1.35em;
+        &::before { inline-size: .7em; block-size: .7em; }
+      }
+      :where(:scope, *):where([switch]) { --ui-switch-w: 3.15em; --ui-switch-h: 1.75em; }
+      :where(:scope, *):where([range]) { block-size: 2.25rem; --ui-thumb: 1.5em; }
     }
     @media (prefers-reduced-motion: reduce) {
       :where(:scope, *):where([input], [textarea], [select], [checkbox], [radio], [switch]), :where([checkbox], [radio], [switch])::before { transition: none; }
@@ -604,9 +640,9 @@
 
     :where(:scope):root:has([navbar][navbar-sticky]) { scroll-padding-block-start: calc(var(--navbar-size, 0px) + var(--space)); }
     :where(:scope, *)[navbar] {
-      padding: var(--space-2) var(--space); border-block-end: 1px solid var(--color-border);
+      padding-block: var(--space-2); padding-inline: calc(var(--space) + var(--safe-inline-start)) calc(var(--space) + var(--safe-inline-end)); border-block-end: 1px solid var(--color-border);
       background: var(--color-background); color: var(--color-text);
-      &[navbar-sticky] { position: sticky; inset-block-start: 0; z-index: 10; }
+      &[navbar-sticky] { position: sticky; inset-block-start: 0; z-index: 10; padding-block-start: calc(var(--space-2) + var(--safe-top)); }
       &[navbar-vivid] {
         --face: var(--color-accent); background: var(--face); color: var(--color-on-accent);
         > [navbar-row] > nav > a[aria-current=page] { background: var(--tint); color: inherit; }
@@ -640,8 +676,9 @@
         display: flex; flex-wrap: wrap; gap: var(--space-3);
         > a {
           display: inline-block; padding: var(--space-3) var(--space-2); border-radius: var(--radius-1);
-          color: inherit; text-decoration: none;
-          &:is(:hover, :focus-visible) { background: var(--tint); }
+          color: inherit; text-decoration: none; touch-action: manipulation;
+          &:focus-visible { background: var(--tint); }
+          @media (hover: hover) { &:hover { background: var(--tint); } }
           &[aria-current=page] { background: var(--v-3); color: var(--v2); }
         }
       }
@@ -695,30 +732,58 @@
       border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--floating);
     }
     :where(:scope, *)[dialog] {
+      --touch-target: initial;
       flex-direction: column; gap: var(--space); border-radius: var(--radius1);
-      inline-size: min(32rem, calc(100vw - 2 * var(--space))); max-inline-size: none; max-block-size: calc(100dvh - 2 * var(--space));
+      inline-size: min(var(--dialog-size, 32rem), calc(100vw - 2 * var(--space) - var(--safe-inline-start) - var(--safe-inline-end))); max-inline-size: none; max-block-size: calc(var(--viewport-height) - 2 * var(--space) - var(--safe-top) - var(--safe-bottom));
       overflow: auto; padding: var(--space1);
       > header {
         min-block-size: calc(1.25em + var(--space) + 2px); padding-inline-end: calc(1.25em + var(--space) * 2 + 2px);
         > div { min-inline-size: 0; }
         h2 { margin: 0; font-size: var(--text1); font-weight: var(--weight1); }
         p { margin: var(--space-3) 0 0; color: var(--color-muted); }
+        @media (pointer: coarse) {
+          min-block-size: max(calc(1.25em + var(--space) + 2px), var(--touch-target, 2.75rem));
+          padding-inline-end: max(calc(1.25em + var(--space) * 2 + 2px), calc(var(--touch-target, 2.75rem) + var(--space)));
+        }
       }
       > [dialog-close] { position: absolute; inset-block-start: var(--space1); inset-inline-end: var(--space1); }
       > footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-2); }
       > div { min-block-size: 0; }
       &:is([dialog-side='start'], [dialog-side='end']) {
-        inset: 0; inset-inline-start: auto; translate: none; block-size: 100dvh; max-block-size: none;
-        inline-size: min(var(--drawer-size, 24rem), 100vw); border-radius: 0; border-block: 0; border-inline-end: 0;
+        inset: 0; inset-inline-start: auto; translate: none; block-size: var(--viewport-height); max-block-size: none;
+        inline-size: min(var(--drawer-size, 24rem), calc(100vw - 3rem)); border-radius: 0; border-block: 0; border-inline-end: 0;
+        padding-block: calc(var(--space1) + var(--safe-top)) calc(var(--space1) + var(--safe-bottom));
         --dialog-entry: ui-drawer-enter; --slide: 100%;
+        > [dialog-close] { inset-block-start: calc(var(--space1) + var(--safe-top)); }
       }
       &[dialog-side='start'] {
-        inset-inline: 0 auto; border-inline: 0; border-inline-end: 1px solid var(--color-border); --slide: -100%;
+        inset-inline: 0 auto; border-inline: 0; border-inline-end: 1px solid var(--color-border);
+        padding-inline-start: calc(var(--space1) + var(--safe-inline-start)); --slide: -100%;
         &:dir(rtl) { --slide: 100%; }
       }
-      &[dialog-side='end']:dir(rtl) { --slide: -100%; }
+      &[dialog-side='end'] {
+        padding-inline-end: calc(var(--space1) + var(--safe-inline-end));
+        > [dialog-close] { inset-inline-end: calc(var(--space1) + var(--safe-inline-end)); }
+        &:dir(rtl) { --slide: -100%; }
+      }
+      &[dialog-side='bottom'] {
+        margin-block: auto 0; margin-inline: auto;
+        inline-size: min(var(--dialog-size, 32rem), calc(100vw - var(--safe-inline-start) - var(--safe-inline-end)));
+        max-block-size: calc(var(--viewport-height) - var(--safe-top) - var(--space));
+        border-end-start-radius: 0; border-end-end-radius: 0; border-block-end: 0;
+        padding-block-end: calc(var(--space1) + var(--safe-bottom));
+        --dialog-entry: ui-sheet-enter;
+      }
       @media (width < 40rem) {
-        &:is([dialog-side='start'], [dialog-side='end']) { inline-size: 100vw; border: 0; }
+        &[dialog-side='bottom'], &[dialog-sheet]:not([dialog-side='start'], [dialog-side='end']) {
+          margin-block: auto 0; margin-inline: auto; inline-size: 100vw;
+          max-block-size: calc(var(--viewport-height) - var(--safe-top) - var(--space));
+          border-end-start-radius: 0; border-end-end-radius: 0; border-inline: 0; border-block-end: 0;
+          padding-block-end: calc(var(--space1) + var(--safe-bottom));
+          padding-inline: calc(var(--space1) + var(--safe-inline-start)) calc(var(--space1) + var(--safe-inline-end));
+          --dialog-entry: ui-sheet-enter;
+          > [dialog-close] { inset-inline-end: calc(var(--space1) + var(--safe-inline-end)); }
+        }
       }
     }
     dialog:where(:scope, *)[dialog] {
@@ -731,7 +796,7 @@
       position: fixed; inset: auto; margin: 0; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       position-try-order: most-block-size; max-block-size: calc(100% - 16px);
       &:popover-open { animation: ui-floating-enter var(--motion) var(--ease); }
-      @supports not (position-area: center) { max-block-size: var(--floating-available-height, calc(100dvh - 16px)); }
+      @supports not (position-area: center) { max-block-size: var(--floating-available-height, calc(var(--viewport-height) - 16px)); }
     }
     :where(:scope, *)[popup] { inline-size: max-content; max-inline-size: min(24rem, calc(100vw - 2 * var(--space))); padding: var(--space); }
     :where(:scope, *)[dropdown] {
@@ -743,15 +808,16 @@
     [menu-item] {
       display: flex; align-items: center; gap: var(--space-2); inline-size: 100%; padding: var(--space-2) var(--space-1);
       border: 0; background: none; box-shadow: none; font: inherit; text-align: start;
-      border-radius: var(--radius-1); color: inherit; text-decoration: none; cursor: pointer; user-select: none;
-      &:not(:disabled, [aria-disabled=true]):is(:hover, :focus-visible), &[aria-pressed=true] { background: var(--v-3); color: var(--v2); }
+      border-radius: var(--radius-1); color: inherit; text-decoration: none; cursor: pointer; user-select: none; touch-action: manipulation;
+      &:not(:disabled, [aria-disabled=true]):focus-visible, &[aria-pressed=true] { background: var(--v-3); color: var(--v2); }
+      @media (hover: hover) { &:not(:disabled, [aria-disabled=true]):hover { background: var(--v-3); color: var(--v2); } }
       &[ui-tone='danger'] { color: var(--color-accent); }
       &:is(:disabled, [aria-disabled=true]) { color: var(--n1); cursor: default; opacity: .55; }
     }
     [menu-label] { font-size: var(--text-1); font-weight: var(--weight1); color: var(--color-muted); padding-block: var(--space-3); }
     [option-group] {
       > summary {
-        padding: var(--space-2) var(--space-1); cursor: pointer;
+        padding: var(--space-2) var(--space-1); cursor: pointer; touch-action: manipulation;
         > svg { vertical-align: middle; margin-inline-end: var(--space-2); }
       }
       > [menu-item] { padding-inline-start: var(--space1); }
@@ -767,12 +833,19 @@
         visibility: hidden; opacity: 0; transition: opacity var(--motion) var(--ease) 150ms, visibility 0s linear calc(var(--motion) + 150ms);
         @supports not (position-area: center) { position: absolute; inset: auto auto 100% 0; }
       }
-      &:is(:hover, :has(:focus-visible)) > [role=tooltip] { visibility: visible; opacity: 1; transition: none; }
+      &:has(:focus-visible) > [role=tooltip] { visibility: visible; opacity: 1; transition: none; }
+      @media (hover: hover) {
+        &:hover > [role=tooltip] { visibility: visible; opacity: 1; transition: none; }
+      }
     }
-    :root:has([tooltip]:is(:hover, :has(:focus-visible))) [tooltip]:not(:hover, :has(:focus-visible)) > [role=tooltip] { transition: none; }
+    :root:has([tooltip] :focus-visible) [tooltip] > [role=tooltip] { transition: none; }
+    @media (hover: hover) {
+      :root:has([tooltip]:hover) [tooltip] > [role=tooltip] { transition: none; }
+    }
 
     @keyframes ui-dialog-enter { from { opacity: 0; transform: translateY(var(--space-2)); } }
     @keyframes ui-drawer-enter { from { transform: translateX(var(--slide)); } }
+    @keyframes ui-sheet-enter { from { transform: translateY(100%); } }
     @keyframes ui-floating-enter { from { opacity: 0; transform: translateY(-2px); } }
 
     :where(:scope, *)[tabs] {
@@ -789,9 +862,9 @@
     [tablist] { display: flex; gap: var(--space-3); border-block-end: 1px solid var(--color-border); overflow-x: auto; }
     [tab] {
       flex-shrink: 0; border: 0; border-block-end: 2px solid transparent; padding: var(--space-2) var(--space);
-      background: none; color: var(--color-muted); font: inherit; font-weight: var(--weight1); cursor: pointer;
+      background: none; color: var(--color-muted); font: inherit; font-weight: var(--weight1); cursor: pointer; touch-action: manipulation;
       &[aria-selected='true'] { border-color: var(--color-accent); color: var(--v2); }
-      &:hover:not(:disabled) { background: var(--v-3); color: var(--v2); }
+      @media (hover: hover) { &:hover:not(:disabled) { background: var(--v-3); color: var(--v2); } }
       &:disabled { opacity: .5; cursor: default; }
     }
     [tabpanel] {
@@ -802,9 +875,9 @@
     :where(:scope, *)[disclosure] {
       border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-surface);
       > summary {
-        padding: var(--space-2) var(--space); cursor: pointer; font-weight: var(--weight1);
+        padding: var(--space-2) var(--space); cursor: pointer; font-weight: var(--weight1); touch-action: manipulation;
         &::marker { color: var(--color-muted); }
-        &:hover { color: var(--v2); }
+        @media (hover: hover) { &:hover { color: var(--v2); } }
       }
       > :not(summary) { padding: var(--space-2) var(--space) var(--space); }
     }
@@ -813,20 +886,21 @@
       display: flex; align-items: flex-start; gap: var(--space); pointer-events: auto;
       padding: var(--space-2) var(--space);
       animation: ui-toast-lifetime var(--toast-duration) linear forwards;
-      &:is(:hover, :focus-within) { animation-play-state: paused; }
+      &:focus-within { animation-play-state: paused; }
+      @media (hover: hover) { &:hover { animation-play-state: paused; } }
       > div { display: grid; gap: var(--space-3); flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
       &[ui-tone]:not([ui-tone='neutral']) { --face: var(--v-3); color: var(--v2); border-color: var(--v-2); }
     }
     :where(:scope, *)[toaster] {
-      position: fixed; z-index: 45; inset-block-start: var(--space); inset-inline-end: var(--space);
-      display: grid; gap: var(--space-2); inline-size: min(22rem, calc(100vw - 2 * var(--space))); pointer-events: none;
+      position: fixed; z-index: 45; inset-block-start: calc(var(--space) + var(--safe-top)); inset-inline-end: calc(var(--space) + var(--safe-inline-end));
+      display: grid; gap: var(--space-2); inline-size: min(22rem, calc(100vw - 2 * var(--space) - var(--safe-inline-start) - var(--safe-inline-end))); pointer-events: none;
       &[popover] {
-        inset: auto; inset-block-start: var(--space); inset-inline-end: var(--space); margin: 0;
+        inset: auto; inset-block-start: calc(var(--space) + var(--safe-top)); inset-inline-end: calc(var(--space) + var(--safe-inline-end)); margin: 0;
         padding: var(--space-3); border: 0; background: none; overflow: visible; color: inherit;
         &:not(:popover-open) { display: none; }
       }
-      &:is([toaster-position='bottom-end'], [toaster-position='bottom-start']) { inset-block: auto var(--space); }
-      &:is([toaster-position='top-start'], [toaster-position='bottom-start']) { inset-inline: var(--space) auto; }
+      &:is([toaster-position='bottom-end'], [toaster-position='bottom-start']) { inset-block: auto calc(var(--space) + var(--safe-bottom)); }
+      &:is([toaster-position='top-start'], [toaster-position='bottom-start']) { inset-inline: calc(var(--space) + var(--safe-inline-start)) auto; }
     }
 
     @keyframes ui-toast-lifetime { from { opacity: 1; } to { opacity: 1; } }

@@ -5,7 +5,7 @@ public enum UITone: String, Sendable { case neutral, accent, info, success, warn
 public enum UIThemeMode: String, Sendable { case system, light, dark }
 public enum BtnVariant: String, Sendable { case primary, secondary, quiet, editable }
 public enum UISize: String, Sendable { case sm, md, lg }
-public enum DialogSide: String, Sendable { case center, start, end }
+public enum DialogSide: String, Sendable { case center, start, end, bottom }
 public enum ClusterJustify: String, Sendable { case start = "justify-start", center = "justify-center", between = "justify-between", end = "justify-end" }
 
 public extension FT {
@@ -332,8 +332,8 @@ public func Popover(id: String, mode: String = "auto", side: String = "bottom", 
     }
 }
 
-public func Dialog(id: String, side: DialogSide = .center, cls: String? = nil, _ attrs: Attrs = [:], @HTMLBuilder _ children: () -> [HTMLNode]) -> FT {
-    uiEl(.dialog, "dialog", cls: cls, attrs, children()) { $0.id(id).attr("dialog-side", side.rawValue) }
+public func Dialog(id: String, side: DialogSide = .center, sheet: Bool = false, cls: String? = nil, _ attrs: Attrs = [:], @HTMLBuilder _ children: () -> [HTMLNode]) -> FT {
+    uiEl(.dialog, "dialog", cls: cls, attrs, children()) { $0.id(id).attr("dialog-side", side.rawValue).flag("dialog-sheet", sheet) }
 }
 
 // MARK: - Lucide SVG Sprites
@@ -468,7 +468,7 @@ public func AnswerUIPage(
     Html {
         Head {
             Meta(["charset": "utf-8"])
-            Meta(["name": "viewport", "content": "width=device-width, initial-scale=1"])
+            Meta(["name": "viewport", "content": "width=device-width, initial-scale=1, viewport-fit=cover"])
             Title(title)
             Style(stylesCSS)
             if let extraCSS { Style(extraCSS) }

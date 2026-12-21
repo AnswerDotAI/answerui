@@ -45,3 +45,4 @@ export { default as Accordion } from './Accordion.svelte';
 export { default as Disclosure } from './Disclosure.svelte';
 export { default as Toast } from './Toast.svelte';
 export { default as Toaster } from './Toaster.svelte';
+export { mountViewport } from '../answerui/assets/fit.js';

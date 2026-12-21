@@ -1,28 +1,29 @@
 <script>
   import IconButton from './IconButton.svelte';
+  import {mountDialog} from '../answerui/assets/interactions.js';
 
-  let {open = $bindable(false), title, description = '', side = 'center', dismissible,
+  let {open = $bindable(false), ref = $bindable(), title, description = '', side = 'center', sheet = false,
     trigger, children, footer, onOpenChange, class: className, ...rest} = $props();
   const id = $props.id();
-  let node = $state();
   function change(next) {
     if (next === open) return;
     open = next;
     onOpenChange?.(next);
   }
   const close = () => change(false);
+  $effect(() => { if (ref) return mountDialog(ref); });
   $effect(() => {
-    if (node && open !== node.open) {
-      if (open) node.showModal();
-      else node.close();
+    if (ref && open !== ref.open) {
+      if (open) ref.showModal();
+      else ref.close();
     }
   });
 </script>
 
 {@render trigger?.({ 'aria-haspopup': 'dialog', 'aria-controls': id, onclick: () => change(true) })}
-<dialog {...rest} {id} bind:this={node} dialog class={className} dialog-side={side}
-  closedby={(dismissible ?? side !== 'center') ? 'any' : 'closerequest'} aria-labelledby={`${id}-title`}
-  aria-describedby={description ? `${id}-description` : undefined} onclose={() => { if (!node.open) close(); }}>
+<dialog {...rest} {id} bind:this={ref} dialog class={className} dialog-side={side} dialog-sheet={sheet || undefined}
+  aria-labelledby={`${id}-title`}
+  aria-describedby={description ? `${id}-description` : undefined} onclose={() => { if (!ref?.open) close(); }}>
   {#if open}
     <header>
       <h2 id={`${id}-title`}>{title}</h2>

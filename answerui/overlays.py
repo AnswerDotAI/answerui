@@ -75,9 +75,9 @@ def _dropdown_example():
 
 # %% #8b29bffc
 @hypelt(sel='dialog[dialog]')
-def Dialog(*c, side='center', **attrs):
-    "A native modal panel, or a full-height drawer at the start or end edge"
-    return _Dialog(*c, dialog=True, dialog_side=side, **attrs)
+def Dialog(*c, side='center', sheet=False, **attrs):
+    "A native modal panel, a full-height drawer (`start`/`end`), or a bottom sheet (`bottom`; `sheet=True` for `<40rem`)"
+    return _Dialog(*c, dialog=True, dialog_side=side, dialog_sheet=sheet, **attrs)
 
 # %% #8166b428
 @example(Dialog)

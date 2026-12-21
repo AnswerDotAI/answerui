@@ -90,3 +90,30 @@ export function mountHoverPopover(trigger, panel, {openDelay = 0, closeDelay = 3
   panel.addEventListener('focusout', event => { if (!panel.contains(event.relatedTarget)) leave(); }, {signal: events.signal});
   return () => { events.abort(); win.clearTimeout(timer); };
 }
+
+export function mountDialog(dialog) {
+  const win = dialog.ownerDocument.defaultView;
+  if ('closedBy' in win.HTMLDialogElement.prototype) return () => {};
+  const events = new win.AbortController();
+  const outside = event => {
+    const r = dialog.getBoundingClientRect();
+    return event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom;
+  };
+  let dismiss = false;
+  dialog.addEventListener('pointerdown', event => {
+    dismiss = event.isPrimary && event.button === 0 && event.target === dialog && dialog.matches(':modal[closedby=any i]')
+      && !dialog.querySelector('[popover]:not([popover=manual i]):popover-open') && outside(event);
+  }, {signal: events.signal});
+  dialog.addEventListener('pointercancel', () => { dismiss = false; }, {signal: events.signal});
+  dialog.addEventListener('click', event => {
+    const ok = dismiss;
+    dismiss = false;
+    if (!ok || event.target !== dialog || !dialog.matches(':modal[closedby=any i]') || !outside(event)) return;
+    if (typeof dialog.requestClose === 'function') dialog.requestClose();
+    else if (dialog.dispatchEvent(new win.Event('cancel', {cancelable: true}))) dialog.close();
+  }, {signal: events.signal});
+  dialog.addEventListener('cancel', event => {
+    if (dialog.matches('[closedby=none i]')) event.preventDefault();
+  }, {signal: events.signal});
+  return () => { events.abort(); dismiss = false; };
+}

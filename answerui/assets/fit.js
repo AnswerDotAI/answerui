@@ -96,3 +96,25 @@ export function mountNavbar(host, {open = false, onOpenChange} = {}) {
     toggle.setAttribute('aria-expanded', 'false');
   }};
 }
+
+export function mountViewport(node) {
+  const win = node.ownerDocument.defaultView, vv = win?.visualViewport;
+  if (!vv) return () => {};
+  const events = new win.AbortController();
+  const clear = () => {
+    node.style.removeProperty('--app-height');
+    node.style.removeProperty('--app-top');
+    node.removeAttribute('data-keyboard-open');
+  };
+  const update = () => {
+    if (Math.abs(vv.scale - 1) > 0.01) { clear(); return; }
+    node.style.setProperty('--app-height', `${vv.height}px`);
+    node.style.setProperty('--app-top', `${vv.offsetTop}px`);
+    node.toggleAttribute('data-keyboard-open', win.innerHeight - vv.height > 100);
+  };
+  update();
+  vv.addEventListener('resize', update, {signal: events.signal});
+  vv.addEventListener('scroll', update, {signal: events.signal});
+  win.addEventListener('resize', update, {signal: events.signal});
+  return () => { events.abort(); clear(); };
+}

@@ -12,8 +12,7 @@ __all__ = ['toasts_key', 'Alert', 'Toaster', 'Toast', 'add_toast', 'pop_toasts',
 
 # %% #1094213c
 from fasthtml.common import Div, Span, A, H3, P, Label, Template, Append, unqid, Progress as _Progress
-from fastcore.xml import FT
-from fasthtml.core import FtResponse
+from fasthtml.core import can_inject_ft
 from fastlucide.icons import X
 from .registry import hypelt
 from .controls import Btn
@@ -108,7 +107,7 @@ def toasts_partial(sess):
 # %% #a20020e5
 def toast_after(resp, req, sess):
     "FastHTML `after` hook that injects queued toasts as an `<hx-partial>` on a markup or empty response"
-    if sess.get(toasts_key) and (not resp or isinstance(resp, (tuple, FT, FtResponse))): req.injects.append(toasts_partial(sess))
+    if sess.get(toasts_key) and can_inject_ft(resp): req.injects.append(toasts_partial(sess))
 
 def setup_toasts(app):
     "Deliver queued toasts as an `<hx-partial>` with every markup or empty response of `app`"

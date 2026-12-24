@@ -178,16 +178,11 @@ def Copy(
 # %% #acef1e53
 @example(Copy)
 def _copy_example():
-    key, cmd = unqid(), unqid()
+    key = Input(value='sk-live-4f9c2e7b1a0d', readonly=True, id=True, aria_label='API key')
+    cmd = Code('pip install answerui-py', id=True)
     return Stack(
-        Group(
-            Input(value='sk-live-4f9c2e7b1a0d', readonly=True, id=key, aria_label='API key'),
-            Copy(copyfor=key),
-            inset=True),
-        Cluster(
-            Code('pip install answerui-py', id=cmd),
-            Copy('Copy', copyfor=cmd, variant='secondary'),
-            cls='gap-2'),
+        Group(key, Copy(copyfor=key.id), inset=True),
+        Cluster(cmd, Copy('Copy', copyfor=cmd.id, variant='secondary'), cls='gap-2'),
         style='inline-size: 24rem')
 
 # %% #5758d4d7

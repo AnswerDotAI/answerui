@@ -78,6 +78,11 @@ class RuleView(Mapping):
         return r
     def __repr__(self): return '\n'.join(repr(r) for r in self.values()) or '(no rules)'
 
+def _register(entries, key, obj):
+    if key in entries: vars(entries[key]).update(vars(obj))
+    else: entries[key] = obj
+    return entries[key]
+
 class Registry:
     "Named rules and hyperelements, from which a page's stylesheet and script are built"
     def __init__(self):
@@ -99,10 +104,9 @@ class Registry:
         if name is None and not isinstance(css, str): raise ValueError('Callable CSS requires a name')
         r = Rule(name or '', css, on=on, sel=sel, layer=layer, doc=doc, variant=variant)
         if name is None: r.key = hashlib.sha256(json.dumps((css, sel, r.on, layer)).encode()).hexdigest()[:12]
-        if r.key in self.rules: self.rules[r.key].__dict__.update(vars(r))
-        else: self.rules[r.key] = r
+        r = _register(self.rules, r.key, r)
         self.version += 1
-        return self.rules[r.key]
+        return r
 
     def remove(self, key):
         "Remove and return the rule at its full registry key"
@@ -236,12 +240,11 @@ def hypelt(
         fn, name = name, name.__name__
         if sel is None: raise ValueError('A handwritten constructor needs sel')
         if doc is None: doc = fn.__doc__
-    if name in self.elements and self.elements[name].sel != sel:
-        raise ValueError(f'{name} is registered with root selector {self.elements[name].sel!r}, which its rules and variants target; register a new hyperelement for a new root')
-    self.rule(_nest(sel, css), f'{name}.base', on=on, sel=sel, layer=layer, doc=doc or '')
-    obj = Hyperelement(self, name, fn, sel, doc or '', generated)
-    if name in self.elements: self.elements[name].__dict__.update(vars(obj))
-    else: self.elements[name] = obj
-    return self.elements[name]
+    existing = self.elements.get(name)
+    if existing and existing.sel != sel:
+        raise ValueError(f'{name} is registered with root selector {existing.sel!r}, which its rules and variants target; register a new hyperelement for a new root')
+    doc = doc or ''
+    self.rule(_nest(sel, css), f'{name}.base', on=on, sel=sel, layer=layer, doc=doc)
+    return _register(self.elements, name, Hyperelement(self, name, fn, sel, doc, generated))
 
 hypelt = reg.hypelt

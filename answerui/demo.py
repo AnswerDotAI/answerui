@@ -65,18 +65,17 @@ class Preview:
     def __repr__(self): return to_xml(self.fts)
     def _repr_mimebundle_(self, include=None, exclude=None): return {'text/html': to_xml(self.frame), 'text/markdown': highlight(self.fts)}, {'nbdev': {'strip': ['text/html']}}
 
+@delegates(demo_html)
 def demo(
     *fts,         # Markup to render
-    registry=reg, # Registry providing styles, behaviors, and browser helpers
-    css=None,     # Custom CSS string; None uses the styles from registry.hdrs()
     height=None,  # Fixed iframe height (e.g. '10rem') for top-layer content ResizeObserver cannot measure; None resizes to content
     width=None,   # Fixed iframe width, e.g. '24rem', to preview a narrow viewport; None fills the cell
-    routes=None,  # Canned htmx responses as {'METHOD path': markup}
+    **kwargs
 ):
     "Render markup in an isolated, replayable notebook preview"
     doc = fts if height is not None else fts + (_sizer,)
     style = f'width:100%;box-sizing:border-box;border:1px solid #e3e3e8;border-radius:8px;height:{height or "auto"};'
-    frame = Iframe(srcdoc=demo_html(*doc, registry=registry, css=css, routes=routes), title='answerui preview', style=style)
+    frame = Iframe(srcdoc=demo_html(*doc, **kwargs), title='answerui preview', style=style)
     replay = Button('↻', type='button', aria_label='replay', title='replay',
         onclick=r"const f=this.parentElement.nextElementSibling; f.srcdoc=f.srcdoc",
         style='border:0;background:none;font-size:14px;opacity:.6;cursor:pointer;padding:0 4px')

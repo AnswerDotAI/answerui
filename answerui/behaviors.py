@@ -18,21 +18,17 @@ from .registry import Registry
 # %% #1bb695c2
 _runtime = r"""(() => {
 %s
-const rules = [%s];
-const by = {};
-rules.forEach(r => r.evs.forEach(ev => (by[ev + '|' + (r.cap ? 1 : 0)] ??= []).push(r)));
-for (const k in by) {
-  const [ev, cap] = k.split('|');
+for (const [ev, capture, rules] of [%s]) {
   document.addEventListener(ev, e => {
     const t = e.target;
     if (!(t instanceof Element)) return;
-    for (const r of by[k]) {
+    for (const r of rules) {
       const el = t.closest(r.sel);
       if (el) r.fn(el, e);
     }
-  }, {capture: cap === '1'});
+  }, {capture});
 }
-const init = rules.filter(r => r.init);
+const init = [%s];
 if (init.length) htmx.onLoad(root => {
   const e = new Event('init');
   for (const r of init) {
@@ -53,15 +49,10 @@ def _event(ev):
 
 def _spellings(ev):
     "The DOM event names that the runtime listens for to handle canonical event `ev`: HTMX 4's colon form and FastHTML's hyphenated `metaCharacter` form"
-    if ev == 'init': return []
     if ev == 'cleanup': return _cleanup
     if not ev.startswith('htmx:'): return [ev]
     name = ev[5:]
     return ['htmx:'+name.replace('-', ':'), 'htmx-'+name]
-
-def _entry(r, fn):
-    ev = r['ev']
-    return f'{{sel: {dumps(r["sel"])}, evs: {dumps(_spellings(ev))}, cap: {dumps(r["cap"])}, init: {dumps(ev=="init")}, fn: {fn}}}'
 
 
 # %% #bb776c31
@@ -77,9 +68,16 @@ def behaviors(self:Registry):
 
 @patch
 def build_js(self:Registry):
-    "The behavior script: one function per distinct handler, one entry per effective behavior"
-    bs = self.behaviors().values()
-    fns = {js: f'f{i}' for i,js in enumerate(uniqueify([b['js'] for b in bs]))}
+    "Install one listener per DOM event and capture phase. Share one function per distinct handler body."
+    fns,groups,init = {},{},[]
+    for (sel,event,cap),b in self.behaviors().items():
+        fn = fns.setdefault(b['js'], f'f{len(fns)}')
+        entry = f'{{sel: {dumps(sel)}, fn: {fn}}}'
+        if event=='init': init.append(entry)
+        else:
+            for ev in _spellings(event): groups.setdefault((ev,cap), []).append(entry)
+    if not fns: return ''
     decls = '\n'.join(f'async function {nm}(el, e) {{ {js} }}' for js,nm in fns.items())
-    return _runtime % (decls, ',\n'.join(_entry(b, fns[b['js']]) for b in bs))
+    listeners = (f'[{dumps(ev)}, {dumps(cap)}, [{", ".join(rules)}]]' for (ev,cap),rules in groups.items())
+    return _runtime % (decls, ',\n'.join(listeners), ',\n'.join(init))
 

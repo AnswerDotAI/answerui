@@ -141,7 +141,7 @@ Rules:
 
 ## Previews in notebooks
 
-`demo(page)` returns a [`Preview`](https://AnswerDotAI.github.io/answerui/python_components/demo.html#preview) with two MIME representations: an HTML iframe containing the full stylesheet and browser scripts, and a Markdown block of the HTML markup. Because each iframe embeds the entire stylesheet, committing them would bloat notebooks and churn diffs on every stylesheet edit. [`Preview._repr_mimebundle_`](https://AnswerDotAI.github.io/answerui/python_components/demo.html#preview._repr_mimebundle_) sets the `strip` metadata flag on the HTML output. When you run `ship-clean`, it strips the iframe and keeps the Markdown markup in git. In a fresh clone, run the notebook cells to display the iframes again.
+`demo(page)` returns a `Preview` with two MIME representations: an HTML iframe containing the full stylesheet and browser scripts, and a Markdown block of the HTML markup. Because each iframe embeds the entire stylesheet, committing them would bloat notebooks and churn diffs on every stylesheet edit. `Preview._repr_mimebundle_` sets the `strip` metadata flag on the HTML output. When you run `ship-clean`, it strips the iframe and keeps the Markdown markup in git. In a fresh clone, run the notebook cells to display the iframes again.
 
 For the docs, set `exec-all` in `pyproject.toml`:
 

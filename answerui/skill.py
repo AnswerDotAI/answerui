@@ -25,6 +25,7 @@ registry, headers, preview|`reg`, `@hypelt`, `reg.serve(app)`/`reg.hdrs()`, dele
 - setup (FastHTML): `from fasthtml.common import *; from answerui.all import *; app = FastHTML(); reg.serve(app)` (cached content-hashed asset routes + `fastlucide` sprite footer); inline dynamic alternative: `FastHTML(hdrs=reg.hdrs(), ftrs=reg.ftrs())`; bundled IBM Plex faces in `fonts.css` (optional, select via `--font`/`--font-mono`)
 - semantic tags over wrappers: markers directly on native tags (`Section(..., stack=True)`, `Form(..., stack=True)`, `Article(..., card=True)`, `Article(..., prose=True)`, `Ul(..., stack=True)` clears list markers and padding)
 - parent owns spacing, component owns padding: `Card` is a surface only (no implicit layout) — pair `Card(..., stack=True)`; check `@layer utilities` (`cls='p-2 gap-2 flex items-center justify-between min-w-0'`) before writing `reg.rule` CSS or inline `style='--gap: ...'`
+- long lists: space with parent `gap`, not neighbour rules (`.msg + .msg`, `~`); item needing different spacing: class on it    /Chrome can restyle the whole list when one item changes
 - cascade layers: `reset, tokens, base, layout, components, app, utilities`; app CSS via `reg.rule` (whole-app tokens or scoped regions), component tweaks via `Btn.rule`, named app variants via `Btn.variant`, custom components via `@hypelt`    /`app` overrides components; `utilities` overrides everything
 - idiomatic CSS: prefer native CSS nesting and semantic tokens (`--color-border`, `--color-muted`, `--color-accent`, `--space*`, `--radius*`) over raw ladder steps or hardcoded sizes
 - form controls & a11y: `Btn` defaults `type='button'` (`type='submit'` on submits); `Checkbox`/`Radio`/`Range`, never `Input(type=...)` (raises `ValueError`); unmarked FastHTML `Input` (`fh.Input`) for `type='file'` or submit; wrap labelled controls in `Field` (binds `id`/`for`/`aria-invalid`/`aria-describedby` to the inner control when passed a `Group`); `icon=True` + `aria_label` on icon-only buttons (`fastlucide` SVGs inherit size and colour); name scrollable `DataTable`s (`role='region', tabindex=0, aria_label='...'`)
@@ -55,7 +56,7 @@ registry, headers, preview|`reg`, `@hypelt`, `reg.serve(app)`/`reg.hdrs()`, dele
 from .all import *
 
 __all__ = [
-    'LAYERS', 'reg', 'hypelt', 'Rule', 'RuleView', 'Registry', 'Hyperelement',
+    'LAYERS', 'reg', 'hypelt', 'Rule', 'Registry', 'Hyperelement',
     'demo_html', 'Preview', 'demo', 'example',
     'Stack', 'Cluster', 'Grid', 'Flow',
     'Btn', 'Input', 'Textarea', 'Select', 'Group', 'Affix', 'Toolbar', 'Copy', 'Switch', 'Checkbox', 'Radio', 'Range', 'Field', 'Fieldset',

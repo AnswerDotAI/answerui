@@ -4,7 +4,7 @@
 
 @layer reset {
   @scope (:root, [ui]) to ([unstyle]) {
-    :where(:scope, *), ::before, ::after { box-sizing: border-box; }
+    :where(:scope, *), :where(:scope, *)::before, :where(:scope, *)::after { box-sizing: border-box; }
     :where(body, h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, blockquote, pre, figure, figcaption, hr) { margin: 0; }
     :where(button, input, textarea, select) { font: inherit; }
     :where(img, picture, video, canvas, svg) { max-inline-size: 100%; }
@@ -88,7 +88,7 @@
       --safe-inline-end: env(safe-area-inset-right, 0px);
     }
 
-    :where(:scope, *), ::before, ::after {
+    :where(:scope, *), :where(:scope, *)::before, :where(:scope, *)::after {
       --text-1: calc(var(--text) * .875);
       --text1: calc(var(--text) * 1.25);
       --text2: calc(var(--text) * 1.5);
@@ -106,7 +106,7 @@
     @keyframes ui-spin { to { rotate: 1turn; } }
 
     :where(:scope, *)[ui], :where(:scope):root { --face: var(--color-surface); }
-    :where(:scope, *), ::before, ::after {
+    :where(:scope, *), :where(:scope, *)::before, :where(:scope, *)::after {
       --tint: oklch(from currentColor l c h / .08);
       --hi: oklch(from var(--face) calc(l + .16) c h / var(--relief));
       --lo: oklch(from var(--face) calc(l - .16) c h / var(--relief));

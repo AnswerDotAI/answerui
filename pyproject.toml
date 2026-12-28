@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3 :: Only",
 ]
 dependencies = ["fastcore>=2.2.47", "python-fasthtml>=0.15.16", "fastlucide"]
-version = "0.0.19"
+version = "0.0.20"
 
 [project.optional-dependencies]
 dev = ["fastship", "numpy", "scipy", "matplotlib", "pandas"]

@@ -10,10 +10,10 @@ Docs: https://AnswerDotAI.github.io/answerui/python_components/overlays.md"""
 __all__ = ['Popover', 'Dropdown', 'Dialog', 'Tooltip']
 
 # %% #cc79711b
-from fasthtml.common import Div, Span, A, P, Small, H2, Hr, FT, unqid, Dialog as _Dialog
+from fasthtml.common import Div, Span, A, P, Small, H2, Hr, Footer, FT, unqid, Dialog as _Dialog
 from .registry import hypelt
 from .controls import Btn
-from .layout import Stack, Cluster
+from .layout import Cluster
 from .demo import example
 
 
@@ -86,15 +86,11 @@ def _dialog_example():
     return Cluster(
         Btn('Delete project', ui_tone='danger', command='show-modal', commandfor=id),
         Dialog(
-            Stack(
-                H2('Delete this project?', id=title),
-                P('Everything in it is removed. This cannot be undone.'),
-                Cluster(
-                    Btn(
-                        'Cancel',
-                        variant='secondary', command='close', commandfor=id, autofocus=True),
-                    Btn('Delete', ui_tone='danger', command='close', commandfor=id),
-                    cls='gap-2')),
+            H2('Delete this project?', id=title),
+            P('Everything in it is removed. This cannot be undone.'),
+            Footer(
+                Btn('Cancel', variant='secondary', command='close', commandfor=id, autofocus=True),
+                Btn('Delete', ui_tone='danger', command='close', commandfor=id)),
             id=id, aria_labelledby=title))
 
 # %% #7e401e03

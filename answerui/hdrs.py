@@ -1,6 +1,6 @@
 """Inline or content-hashed page headers and footers for the registry's stylesheet, scripts, and icon spritesheet.
 
-For inline assets, pass `reg.hdrs()` and `reg.ftrs()` to `FastHTML` or `fast_app`. The headers include the shared foundation stylesheet, registered application rules, the delegated event script, and the shared browser helpers. The footer includes the `fastlucide` icon `spritesheet`. FastHTML renders the registry's current rules on each response, including rules registered after app creation. To serve cached local asset URLs instead, call `reg.serve(app)`. It mounts the asset routes and appends the headers and footers to `app`.
+For inline assets, pass `reg.hdrs()` and `reg.ftrs()` to `FastHTML` or `fast_app`. The headers include the shared foundation stylesheet, registered application rules, the delegated event script, and the shared browser helpers. The footer includes the `fastlucide` icon `spritesheet`. FastHTML renders the registry's current rules on each response, including rules registered after app creation. To serve cached local asset URLs instead, call `reg.serve(app)`. It mounts the asset route and appends the headers and footers to `app`.
 
 Docs: https://AnswerDotAI.github.io/answerui/python_components/hdrs.md"""
 
@@ -63,7 +63,12 @@ def serve(
     path='/answerui', # URL prefix the assets are served under
 ):
     "Serve content-hashed assets, adding their headers and the icon sprite sheet to `app`; returns the headers"
-    served, mimes = {}, {'css': 'text/css', 'js': 'text/javascript'}
+    files = {p.relative_to(shared_assets).as_posix(): p.read_bytes() for p in shared_assets.rglob('*') if p.is_file()}
+    digest = hashlib.sha256()
+    for name,data in sorted(files.items()): digest.update(name.encode() + b'\0' + data)
+    shared = digest.hexdigest()[:12]
+    served = {f'{shared}/{name}': (data, mimetypes.guess_type(name)[0]) for name,data in files.items()}
+    mimes = {'css': 'text/css', 'js': 'text/javascript'}
     @cache
     def links(version):
         bodies, urls = self.assets(), {}
@@ -78,22 +83,14 @@ def serve(
             urls[ext] = f'{path}/{name}'
         return urls
 
-    @app.get(f'{path}/{{name}}')
+    @app.get(f'{path}/{{name:path}}')
     def asset(name: str):
-        links(self.version)
+        if name not in served: links(self.version)
         if name not in served: return Response(status_code=404)
         body, mime = served[name]
         return Response(body, media_type=mime, headers={'Cache-Control': 'public, max-age=31536000, immutable'})
-    files = {p.relative_to(shared_assets).as_posix(): p.read_bytes() for p in shared_assets.rglob('*') if p.is_file()}
-    digest = hashlib.sha256()
-    for name,data in sorted(files.items()): digest.update(name.encode() + b'\0' + data)
-    shared = f'{path}/{digest.hexdigest()[:12]}'
-    @app.get(f'{shared}/{{name:path}}')
-    def shared_asset(name: str):
-        if name not in files: return Response(status_code=404)
-        return Response(files[name], media_type=mimetypes.guess_type(name)[0],
-            headers={'Cache-Control': 'public, max-age=31536000, immutable'})
+
     hdrs = (_Lazy(lambda: Link(rel='stylesheet', href=links(self.version)['css'])), _Lazy(lambda: Script(src=links(self.version)['js'])),
-        Script(src=f'{shared}/browser.js', type='module'))
+        Script(src=f'{path}/{shared}/browser.js', type='module'))
     app.hdrs, app.ftrs = [*app.hdrs, *hdrs], [*app.ftrs, *self.ftrs()]
     return hdrs
